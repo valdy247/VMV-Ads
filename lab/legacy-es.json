@@ -1,0 +1,89 @@
+[
+  {
+    "caseId": "C01",
+    "id": "B",
+    "concept": "El viaje diario es una sucesión de pequeñas tareas: llaves, café, teléfono y bolso. Seguimos la mañana de una persona que viaja al trabajo y mostramos la botella Northline como algo de lo que no tiene que preocuparse. Una pieza tranquila, discretamente divertida, sobre simplificar la prisa diaria, sin afirmaciones fuera de lo autorizado.",
+    "style": "Escena cotidiana cálida y minimalista, narración con humor seco, cortes rápidos entre momentos del trayecto, luz natural y música acústica suave y animada.",
+    "narration": "Llaves. Teléfono. Bolso. El tren sale en cuatro minutos. Algunas mañanas parecen un acto de malabarismo. La botella térmica reutilizable de Northline es algo que simplemente puedes agarrar y llevar. Disponible en línea. Visita la página del producto y descubre tu próximo compañero de viaje.",
+    "visuals": [
+      "Pasillo por la mañana. Una persona se palpa los bolsillos y recoge llaves, teléfono y bolso con cortes rápidos. Texto: «Llaves. Teléfono. Bolso».",
+      "Mira un reloj de pared y se apresura hacia la encimera de la cocina, donde la botella térmica reutilizable Northline está junto a la puerta.",
+      "Recoge la botella, la guarda en el bolso en un solo movimiento y sale. Primer plano de la botella al guardarla.",
+      "Andén e interior del tren: se sienta con la botella visible a su lado y expresión tranquila. Tonos naturales de la mañana.",
+      "Pantalla final: logotipo Northline, imagen del producto sobre fondo limpio, texto «Disponible en línea» y «Compra la botella», con #ad en una esquina."
+    ],
+    "cta": "Visita la página del producto Northline y mira la botella térmica reutilizable."
+  },
+  {
+    "caseId": "C01",
+    "id": "C",
+    "concept": "La compañera del viajero diario",
+    "style": "Cinematográfico minimalista",
+    "narration": "Entre el tren de la mañana y el paseo de la tarde, mantente hidratado. La botella térmica reutilizable Northline está diseñada para tu ritmo. Dondequiera que te lleve el día, lleva tus bebidas favoritas contigo. Explora toda la colección en nuestra tienda en línea hoy.",
+    "visuals": [
+      "Primer plano de una elegante botella de acabado mate colocada en el bolsillo lateral de una mochila de trabajo.",
+      "Plano amplio de una persona caminando por una estación de tren iluminada por el sol, con la botella Northline en la mano.",
+      "La botella descansa firmemente en el portavasos de un automóvil durante un trayecto urbano.",
+      "La persona llega a su escritorio y coloca la botella. Texto: Northline. Disponible en línea."
+    ],
+    "cta": "Compra en Northline."
+  },
+  {
+    "caseId": "C01",
+    "id": "A",
+    "concept": "Anuncio breve y práctico de una persona que descubre y compra una botella térmica reutilizable en línea para sus desplazamientos diarios.",
+    "style": "Limpio, urbano y directo; centrado en la comodidad y disponibilidad del producto.",
+    "narration": "Para quienes viajan a diario: la botella térmica reutilizable de Northline. Es térmica, reutilizable y está disponible en línea en Northline. Consulta las opciones de colores y tamaños en la página del producto y pide en línea cómodamente desde tu teléfono.",
+    "visuals": [
+      "Andén del metro por la mañana. Una persona cansada se coloca un bolso al hombro y busca en él, mostrando brevemente la botella Northline.",
+      "Primer plano de la botella en la mano en un tren lleno, con etiqueta o logotipo discreto visible; toma un sorbo y guarda la botella.",
+      "Abre la tienda Northline desde el teléfono y recorre la página de la botella con miniaturas de colores y tamaños.",
+      "Montaje rápido: pulsa la página, selecciona una opción y toca «Comprar» en el teléfono; interfaz clara que enfatiza la disponibilidad en línea.",
+      "Logotipo Northline sobre fondo neutro y producto centrado debajo."
+    ],
+    "cta": "Visita Northline.com para ver la botella térmica reutilizable y pedirla en línea."
+  },
+  {
+    "caseId": "C02",
+    "id": "C",
+    "concept": "Un día en la vida de un dueño de negocio de servicios que tiene las manos ocupadas mientras las citas se gestionan en línea sin interrumpirlo. Tono tranquilo y cercano, sin exageraciones, centrado en que los clientes puedan reservar en línea.",
+    "style": "Escena cotidiana realista y cálida, luz natural suave, música acústica y voz conversacional.",
+    "narration": "Dirigir tu propio negocio de servicios significa que normalmente tienes las manos ocupadas. Cada llamada que interrumpe tu trabajo es un momento que pierdes con tus clientes. BrightDesk ofrece programación de citas en línea para pequeños negocios. ¿Quieres saber cómo podría encajar en tu día? Explora BrightDesk.",
+    "visuals": [
+      "Primer plano de las manos del dueño trabajando en un espacio pequeño y ordenado. Un teléfono se ilumina con una llamada; mira el teléfono, pero continúa.",
+      "Se detiene, parece dividido entre la tarea y el teléfono, suspira y coloca el teléfono boca abajo con expresión pensativa.",
+      "Plano sobre el hombro de una computadora mostrando una maqueta sencilla de programación de citas con el logotipo BrightDesk. Se inclina con curiosidad. Texto: «Programación de citas en línea para pequeños negocios».",
+      "Sonríe y vuelve al trabajo, relajado. Aparecen el logotipo y el texto «Explora BrightDesk» con #ad."
+    ],
+    "cta": "Explora BrightDesk y descubre si la programación en línea encaja en tu negocio."
+  },
+  {
+    "caseId": "C02",
+    "id": "A",
+    "concept": "La transición sin interrupciones",
+    "style": "Minimalista profesional",
+    "narration": "Dirigir un negocio independiente significa gestionar tu propio tiempo. BrightDesk proporciona programación de citas en línea específicamente para pequeños negocios. Deja atrás el intercambio constante de llamadas telefónicas. Ofrece a tus clientes una manera sencilla de reservar tus servicios en línea. Visita nuestro sitio para explorar cómo BrightDesk funciona en tu rutina.",
+    "visuals": [
+      "Un profesional escribe en una agenda de papel desordenada mientras sostiene el teléfono con el hombro.",
+      "La pantalla pasa a una página de reservas BrightDesk limpia y adaptada al móvil, con horarios disponibles.",
+      "La mano de un cliente pulsa un horario en el teléfono y aparece una marca de confirmación.",
+      "El profesional sonríe, deja el teléfono y se concentra en su trabajo. Aparecen el logotipo BrightDesk y la dirección web."
+    ],
+    "cta": "Explora BrightDesk."
+  },
+  {
+    "caseId": "C02",
+    "id": "B",
+    "concept": "Un dueño de negocio de servicios descubre BrightDesk como una opción sencilla para programar citas en línea e invita al público a explorar el servicio.",
+    "style": "Accesible, práctico y visual; cortes rápidos que muestran un negocio pequeño y una interfaz web de programación.",
+    "narration": "BrightDesk es un servicio de programación de citas en línea para pequeños negocios. Explora BrightDesk para descubrir cómo la programación de citas en línea podría funcionar para tu negocio independiente. Visita BrightDesk hoy para explorar el servicio y conocer los detalles. #ad",
+    "visuals": [
+      "Plano amplio de un pequeño establecimiento por la mañana; el dueño abre la puerta y enciende las luces.",
+      "Se sienta en un escritorio y abre una computadora. La pantalla muestra una página web con un encabezado de calendario llamado BrightDesk, sin afirmaciones específicas.",
+      "Plano sobre el hombro mientras usa el ratón para interactuar con una cuadrícula de horarios; se ve una barra de dirección sin texto de URL.",
+      "Mira un teléfono, asiente y vuelve a la computadora, mostrando un momento sencillo de reserva en línea durante su jornada.",
+      "Pantalla final con el nombre BrightDesk y texto «Explora BrightDesk» sobre fondo limpio."
+    ],
+    "cta": "Visita BrightDesk para explorar el servicio y descubrir cómo la programación de citas en línea podría encajar en tu negocio."
+  }
+]
