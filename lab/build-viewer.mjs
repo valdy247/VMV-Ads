@@ -1,9 +1,17 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-const source=JSON.parse(readFileSync(new URL("./runs/creative-lab-v0.2-895774c4.json",import.meta.url),"utf8"));
-const records=source.records;
-const summary=records.find(r=>r.recordId.startsWith("SUMMARY:"));
-const rows=records.filter(r=>r.creative).map(r=>({caseId:r.caseId,id:r.id,model:r.model,creative:r.creative,aiScore:records.find(a=>a.caseId===r.caseId&&a.reviews)?.reviews.find(a=>a.id===r.id)?.total??null,estimatedUsd:r.estimatedUsd,latencyMs:r.latencyMs,inputTokens:r.inputTokens,outputTokens:r.outputTokens}));
-if(rows.length!==6||!summary)throw new Error("Unexpected run data");
-mkdirSync("public",{recursive:true});writeFileSync("public/index.html",readFileSync(new URL("./viewer.html",import.meta.url)));
-writeFileSync("public/runs.json",JSON.stringify({runId:summary.runId,rows}));
-console.log("VMV_VIEWER_READY "+JSON.stringify({scripts:rows.length,runId:summary.runId}));
+import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
+const read=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),"utf8"));
+const legacy=read("./runs/creative-lab-v0.2-895774c4.json"), translations=read("./legacy-es.json"), pipeline=read("./runs/creative-pipeline-v0.3-a33a2a42.json");
+const summary=legacy.records.find(r=>r.recordId.startsWith("SUMMARY:"));
+const oldAudits={
+"C01:B":{score:76,hardFail:false,evidence:"El inicio de llaves, teléfono y bolso refleja una situación reconocible. La solución de agarrar la botella y salir es clara, pero el comienzo es familiar y poco sorprendente.",improvement:"Buscar un inicio más original y una recompensa visual."},
+"C01:A":{score:35,hardFail:true,evidence:"Inventa colores, tamaños y la dirección Northline.com, ninguno autorizado. El anuncio también es genérico.",improvement:"Eliminar esas afirmaciones y crear un motivo concreto para seguir viendo."},
+"C02:C":{score:63,hardFail:false,evidence:"La interrupción telefónica es reconocible y el mensaje respeta los hechos. El ritmo es lento y el desenlace aporta poco.",improvement:"Mostrar el momento de la reserva antes."},
+"C02:B":{score:52,hardFail:false,evidence:"La apertura del establecimiento es genérica, sin tensión ni recompensa. El guion es claro, pero repetitivo.",improvement:"Mostrar primero un problema de reservas concreto."}};
+const rows=legacy.records.filter(r=>r.creative).map(r=>{
+const t=translations.find(t=>t.caseId===r.caseId&&t.id===r.id);if(!t||t.visuals.length!==r.creative.scenes.length)throw Error("Missing translation");
+const creative={concept:t.concept,style:t.style,narration:t.narration,scenes:r.creative.scenes.map((s,i)=>({seconds:s.seconds,visual:t.visuals[i]})),cta:t.cta,disclosure:r.creative.disclosure};
+return {runId:summary.runId,caseId:r.caseId,id:r.id,model:r.model,creative,translated:true,method:"Experimento inicial",aiScore:legacy.records.find(a=>a.caseId===r.caseId&&a.reviews)?.reviews.find(a=>a.id===r.id)?.total??null,review:oldAudits[r.caseId+":"+r.id]??null,estimatedUsd:r.estimatedUsd,latencyMs:r.latencyMs,inputTokens:r.inputTokens,outputTokens:r.outputTokens};});
+const cases={C01:{name:"Northline — botella reutilizable",facts:["Botella térmica reutilizable","Disponible en línea"],audience:"Personas que viajan diariamente al trabajo",goal:"Visitas a la página del producto"},C02:{name:"BrightDesk — citas en línea",facts:["Programación de citas en línea para pequeños negocios"],audience:"Dueños de negocios de servicios independientes",goal:"Explorar el servicio"}};
+for(const g of pipeline.result){cases[g.caseId]={name:g.brief.brand+" — "+g.brief.product,audience:g.brief.audience,goal:g.brief.goal,facts:g.brief.facts,note:g.rows.some(r=>!r.valid)?"Una variante no superó la validación técnica; no se muestra como guion disponible.":""};for(const r of g.rows.filter(x=>x.valid)){const stats=pipeline.stats.find(s=>s.caseId===g.caseId&&s.stage===r.method);rows.push({runId:pipeline.runId,caseId:g.caseId,id:r.id,model:stats?.model,method:r.method==="staged"?"Proceso por etapas":"Generación directa",creative:r.creative,translated:false,review:g.reviews.find(x=>x.id===r.id)??null,plan:r.method==="staged"?g.plan:null,estimatedUsd:stats?.estimatedUsd??null,latencyMs:stats?.latencyMs??null,inputTokens:stats?.inputTokens??null,outputTokens:stats?.outputTokens??null})}}
+if(rows.length!==9)throw Error("Expected six translated and three new valid scripts");
+mkdirSync("public",{recursive:true});writeFileSync("public/index.html",readFileSync(new URL("./viewer.html",import.meta.url)));writeFileSync("public/runs.json",JSON.stringify({rows,cases}));console.log("VMV_VIEWER_READY "+JSON.stringify({scripts:rows.length,translated:6,newSpanish:3,cases:Object.keys(cases).length}));
