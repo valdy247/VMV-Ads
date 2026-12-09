@@ -3,7 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "test:gateway": "tsx --env-file=.env.local index.ts"
+    "test:gateway": "node --experimental-strip-types --env-file=.env.local index.ts"
+  },
+  "dependencies": {
+    "ai": "7.0.183"
   }
 }
