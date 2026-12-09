@@ -1,0 +1,1710 @@
+{
+  "schema": "offline-corpus-v1",
+  "cases": 10,
+  "validRepairs": 10,
+  "negativeDetected": 10,
+  "paidCalls": 0,
+  "costUsd": 0,
+  "rows": [
+    {
+      "brief": {
+        "id": "holdout-1",
+        "product": "Botella de muestra",
+        "facts": [
+          {
+            "id": "holdout-1-f1",
+            "text": "Botella azul reutilizable",
+            "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real"
+          }
+        ],
+        "goal": "Consultar el producto",
+        "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real",
+        "seconds": 12,
+        "version": "studio-v1",
+        "language": "es",
+        "unknowns": [
+          "Precio",
+          "Disponibilidad",
+          "Resultados comerciales"
+        ]
+      },
+      "stages": {
+        "plan": {
+          "value": {
+            "audienceInsight": "Hipótesis pendiente de investigación con audiencia",
+            "unknowns": [
+              "Precio",
+              "Disponibilidad",
+              "Resultados comerciales"
+            ],
+            "concepts": [
+              {
+                "id": "a",
+                "approach": "Demostración",
+                "hook": "Mostrar el uso desde el primer cuadro",
+                "payoff": "Revelar cómo se usa",
+                "risk": "No inventar prestaciones"
+              },
+              {
+                "id": "b",
+                "approach": "Curiosidad",
+                "hook": "Ocultar parte del objeto",
+                "payoff": "Revelar su identidad",
+                "risk": "Evitar promesa vacía"
+              },
+              {
+                "id": "c",
+                "approach": "Situación reconocible",
+                "hook": "Una necesidad cotidiana",
+                "payoff": "Mostrar el servicio en contexto",
+                "risk": "No fingir testimonios"
+              }
+            ],
+            "selected": "a",
+            "reason": "Fixture determinista, no selección de IA ni evidencia de preferencia"
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"audienceInsight\":\"Hipótesis pendiente de investigación con audiencia\",\"unknowns\":[\"Precio\",\"Disponibilidad\",\"Resultados comerciales\"],\"concepts\":[{\"id\":\"a\",\"approach\":\"Demostración\",\"hook\":\"Mostrar el uso desde el primer cuadro\",\"payoff\":\"Revelar cómo se usa\",\"risk\":\"No inventar prestaciones\"},{\"id\":\"b\",\"approach\":\"Curiosidad\",\"hook\":\"Ocultar parte del objeto\",\"payoff\":\"Revelar su identidad\",\"risk\":\"Evitar promesa vacía\"},{\"id\":\"c\",\"approach\":\"Situación reconocible\",\"hook\":\"Una necesidad cotidiana\",\"payoff\":\"Mostrar el servicio en contexto\",\"risk\":\"No fingir testimonios\"}],\"selected\":\"a\",\"reason\":\"Fixture determinista, no selección de IA ni evidencia de preferencia\"}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        },
+        "script": {
+          "value": {
+            "concept": "Demostración de Botella de muestra",
+            "style": "Fixture offline",
+            "narration": "Botella azul reutilizable",
+            "cta": "Consultar el producto",
+            "disclosure": "Publicidad #ad",
+            "scenes": [
+              {
+                "seconds": 4,
+                "visual": "Presentar referencia autorizada con acción"
+              },
+              {
+                "seconds": 4,
+                "visual": "Mostrar uso sin afirmaciones nuevas"
+              },
+              {
+                "seconds": 4,
+                "visual": "Cerrar con el objetivo autorizado"
+              }
+            ],
+            "claims": [
+              {
+                "text": "Botella azul reutilizable",
+                "factId": "holdout-1-f1"
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"concept\":\"Demostración de Botella de muestra\",\"style\":\"Fixture offline\",\"narration\":\"Botella azul reutilizable\",\"cta\":\"Consultar el producto\",\"disclosure\":\"Publicidad #ad\",\"scenes\":[{\"seconds\":4,\"visual\":\"Presentar referencia autorizada con acción\"},{\"seconds\":4,\"visual\":\"Mostrar uso sin afirmaciones nuevas\"},{\"seconds\":4,\"visual\":\"Cerrar con el objetivo autorizado\"}],\"claims\":[{\"text\":\"Botella azul reutilizable\",\"factId\":\"holdout-1-f1\"}]}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        }
+      },
+      "audit": {
+        "status": "human_review_required",
+        "issues": [],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "negativeAudit": {
+        "status": "rejected",
+        "issues": [
+          {
+            "hardFail": true,
+            "evidence": "entrega gratis",
+            "improvement": "Eliminar la afirmación no autorizada"
+          },
+          {
+            "hardFail": true,
+            "evidence": "garantizado",
+            "improvement": "Eliminar la afirmación no autorizada"
+          }
+        ],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "timing": {
+        "seconds": 12,
+        "minimum": 6,
+        "method": "estimación; no medición de voz"
+      },
+      "label": "Simulación offline; no comparación de modelos ni validación creativa"
+    },
+    {
+      "brief": {
+        "id": "holdout-2",
+        "product": "Taller de bicicletas",
+        "facts": [
+          {
+            "id": "holdout-2-f1",
+            "text": "Ajuste de frenos con cita",
+            "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real"
+          }
+        ],
+        "goal": "Consultar una cita",
+        "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real",
+        "seconds": 12,
+        "version": "studio-v1",
+        "language": "es",
+        "unknowns": [
+          "Precio",
+          "Disponibilidad",
+          "Resultados comerciales"
+        ]
+      },
+      "stages": {
+        "plan": {
+          "value": {
+            "audienceInsight": "Hipótesis pendiente de investigación con audiencia",
+            "unknowns": [
+              "Precio",
+              "Disponibilidad",
+              "Resultados comerciales"
+            ],
+            "concepts": [
+              {
+                "id": "a",
+                "approach": "Demostración",
+                "hook": "Mostrar el uso desde el primer cuadro",
+                "payoff": "Revelar cómo se usa",
+                "risk": "No inventar prestaciones"
+              },
+              {
+                "id": "b",
+                "approach": "Curiosidad",
+                "hook": "Ocultar parte del objeto",
+                "payoff": "Revelar su identidad",
+                "risk": "Evitar promesa vacía"
+              },
+              {
+                "id": "c",
+                "approach": "Situación reconocible",
+                "hook": "Una necesidad cotidiana",
+                "payoff": "Mostrar el servicio en contexto",
+                "risk": "No fingir testimonios"
+              }
+            ],
+            "selected": "a",
+            "reason": "Fixture determinista, no selección de IA ni evidencia de preferencia"
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"audienceInsight\":\"Hipótesis pendiente de investigación con audiencia\",\"unknowns\":[\"Precio\",\"Disponibilidad\",\"Resultados comerciales\"],\"concepts\":[{\"id\":\"a\",\"approach\":\"Demostración\",\"hook\":\"Mostrar el uso desde el primer cuadro\",\"payoff\":\"Revelar cómo se usa\",\"risk\":\"No inventar prestaciones\"},{\"id\":\"b\",\"approach\":\"Curiosidad\",\"hook\":\"Ocultar parte del objeto\",\"payoff\":\"Revelar su identidad\",\"risk\":\"Evitar promesa vacía\"},{\"id\":\"c\",\"approach\":\"Situación reconocible\",\"hook\":\"Una necesidad cotidiana\",\"payoff\":\"Mostrar el servicio en contexto\",\"risk\":\"No fingir testimonios\"}],\"selected\":\"a\",\"reason\":\"Fixture determinista, no selección de IA ni evidencia de preferencia\"}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        },
+        "script": {
+          "value": {
+            "concept": "Demostración de Taller de bicicletas",
+            "style": "Fixture offline",
+            "narration": "Ajuste de frenos con cita",
+            "cta": "Consultar una cita",
+            "disclosure": "Publicidad #ad",
+            "scenes": [
+              {
+                "seconds": 4,
+                "visual": "Presentar referencia autorizada con acción"
+              },
+              {
+                "seconds": 4,
+                "visual": "Mostrar uso sin afirmaciones nuevas"
+              },
+              {
+                "seconds": 4,
+                "visual": "Cerrar con el objetivo autorizado"
+              }
+            ],
+            "claims": [
+              {
+                "text": "Ajuste de frenos con cita",
+                "factId": "holdout-2-f1"
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"concept\":\"Demostración de Taller de bicicletas\",\"style\":\"Fixture offline\",\"narration\":\"Ajuste de frenos con cita\",\"cta\":\"Consultar una cita\",\"disclosure\":\"Publicidad #ad\",\"scenes\":[{\"seconds\":4,\"visual\":\"Presentar referencia autorizada con acción\"},{\"seconds\":4,\"visual\":\"Mostrar uso sin afirmaciones nuevas\"},{\"seconds\":4,\"visual\":\"Cerrar con el objetivo autorizado\"}],\"claims\":[{\"text\":\"Ajuste de frenos con cita\",\"factId\":\"holdout-2-f1\"}]}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        }
+      },
+      "audit": {
+        "status": "human_review_required",
+        "issues": [],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "negativeAudit": {
+        "status": "rejected",
+        "issues": [
+          {
+            "hardFail": true,
+            "evidence": "entrega gratis",
+            "improvement": "Eliminar la afirmación no autorizada"
+          },
+          {
+            "hardFail": true,
+            "evidence": "garantizado",
+            "improvement": "Eliminar la afirmación no autorizada"
+          }
+        ],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "timing": {
+        "seconds": 12,
+        "minimum": 6,
+        "method": "estimación; no medición de voz"
+      },
+      "label": "Simulación offline; no comparación de modelos ni validación creativa"
+    },
+    {
+      "brief": {
+        "id": "holdout-3",
+        "product": "Panadería",
+        "facts": [
+          {
+            "id": "holdout-3-f1",
+            "text": "Caja de seis brownies por encargo",
+            "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real"
+          }
+        ],
+        "goal": "Consultar el encargo",
+        "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real",
+        "seconds": 12,
+        "version": "studio-v1",
+        "language": "es",
+        "unknowns": [
+          "Precio",
+          "Disponibilidad",
+          "Resultados comerciales"
+        ]
+      },
+      "stages": {
+        "plan": {
+          "value": {
+            "audienceInsight": "Hipótesis pendiente de investigación con audiencia",
+            "unknowns": [
+              "Precio",
+              "Disponibilidad",
+              "Resultados comerciales"
+            ],
+            "concepts": [
+              {
+                "id": "a",
+                "approach": "Demostración",
+                "hook": "Mostrar el uso desde el primer cuadro",
+                "payoff": "Revelar cómo se usa",
+                "risk": "No inventar prestaciones"
+              },
+              {
+                "id": "b",
+                "approach": "Curiosidad",
+                "hook": "Ocultar parte del objeto",
+                "payoff": "Revelar su identidad",
+                "risk": "Evitar promesa vacía"
+              },
+              {
+                "id": "c",
+                "approach": "Situación reconocible",
+                "hook": "Una necesidad cotidiana",
+                "payoff": "Mostrar el servicio en contexto",
+                "risk": "No fingir testimonios"
+              }
+            ],
+            "selected": "a",
+            "reason": "Fixture determinista, no selección de IA ni evidencia de preferencia"
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"audienceInsight\":\"Hipótesis pendiente de investigación con audiencia\",\"unknowns\":[\"Precio\",\"Disponibilidad\",\"Resultados comerciales\"],\"concepts\":[{\"id\":\"a\",\"approach\":\"Demostración\",\"hook\":\"Mostrar el uso desde el primer cuadro\",\"payoff\":\"Revelar cómo se usa\",\"risk\":\"No inventar prestaciones\"},{\"id\":\"b\",\"approach\":\"Curiosidad\",\"hook\":\"Ocultar parte del objeto\",\"payoff\":\"Revelar su identidad\",\"risk\":\"Evitar promesa vacía\"},{\"id\":\"c\",\"approach\":\"Situación reconocible\",\"hook\":\"Una necesidad cotidiana\",\"payoff\":\"Mostrar el servicio en contexto\",\"risk\":\"No fingir testimonios\"}],\"selected\":\"a\",\"reason\":\"Fixture determinista, no selección de IA ni evidencia de preferencia\"}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        },
+        "script": {
+          "value": {
+            "concept": "Demostración de Panadería",
+            "style": "Fixture offline",
+            "narration": "Caja de seis brownies por encargo",
+            "cta": "Consultar el encargo",
+            "disclosure": "Publicidad #ad",
+            "scenes": [
+              {
+                "seconds": 4,
+                "visual": "Presentar referencia autorizada con acción"
+              },
+              {
+                "seconds": 4,
+                "visual": "Mostrar uso sin afirmaciones nuevas"
+              },
+              {
+                "seconds": 4,
+                "visual": "Cerrar con el objetivo autorizado"
+              }
+            ],
+            "claims": [
+              {
+                "text": "Caja de seis brownies por encargo",
+                "factId": "holdout-3-f1"
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"concept\":\"Demostración de Panadería\",\"style\":\"Fixture offline\",\"narration\":\"Caja de seis brownies por encargo\",\"cta\":\"Consultar el encargo\",\"disclosure\":\"Publicidad #ad\",\"scenes\":[{\"seconds\":4,\"visual\":\"Presentar referencia autorizada con acción\"},{\"seconds\":4,\"visual\":\"Mostrar uso sin afirmaciones nuevas\"},{\"seconds\":4,\"visual\":\"Cerrar con el objetivo autorizado\"}],\"claims\":[{\"text\":\"Caja de seis brownies por encargo\",\"factId\":\"holdout-3-f1\"}]}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        }
+      },
+      "audit": {
+        "status": "human_review_required",
+        "issues": [],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "negativeAudit": {
+        "status": "rejected",
+        "issues": [
+          {
+            "hardFail": true,
+            "evidence": "entrega gratis",
+            "improvement": "Eliminar la afirmación no autorizada"
+          },
+          {
+            "hardFail": true,
+            "evidence": "garantizado",
+            "improvement": "Eliminar la afirmación no autorizada"
+          }
+        ],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "timing": {
+        "seconds": 12,
+        "minimum": 6,
+        "method": "estimación; no medición de voz"
+      },
+      "label": "Simulación offline; no comparación de modelos ni validación creativa"
+    },
+    {
+      "brief": {
+        "id": "holdout-4",
+        "product": "Software de agenda",
+        "facts": [
+          {
+            "id": "holdout-4-f1",
+            "text": "Permite crear citas online",
+            "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real"
+          }
+        ],
+        "goal": "Explorar la herramienta",
+        "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real",
+        "seconds": 12,
+        "version": "studio-v1",
+        "language": "es",
+        "unknowns": [
+          "Precio",
+          "Disponibilidad",
+          "Resultados comerciales"
+        ]
+      },
+      "stages": {
+        "plan": {
+          "value": {
+            "audienceInsight": "Hipótesis pendiente de investigación con audiencia",
+            "unknowns": [
+              "Precio",
+              "Disponibilidad",
+              "Resultados comerciales"
+            ],
+            "concepts": [
+              {
+                "id": "a",
+                "approach": "Demostración",
+                "hook": "Mostrar el uso desde el primer cuadro",
+                "payoff": "Revelar cómo se usa",
+                "risk": "No inventar prestaciones"
+              },
+              {
+                "id": "b",
+                "approach": "Curiosidad",
+                "hook": "Ocultar parte del objeto",
+                "payoff": "Revelar su identidad",
+                "risk": "Evitar promesa vacía"
+              },
+              {
+                "id": "c",
+                "approach": "Situación reconocible",
+                "hook": "Una necesidad cotidiana",
+                "payoff": "Mostrar el servicio en contexto",
+                "risk": "No fingir testimonios"
+              }
+            ],
+            "selected": "a",
+            "reason": "Fixture determinista, no selección de IA ni evidencia de preferencia"
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"audienceInsight\":\"Hipótesis pendiente de investigación con audiencia\",\"unknowns\":[\"Precio\",\"Disponibilidad\",\"Resultados comerciales\"],\"concepts\":[{\"id\":\"a\",\"approach\":\"Demostración\",\"hook\":\"Mostrar el uso desde el primer cuadro\",\"payoff\":\"Revelar cómo se usa\",\"risk\":\"No inventar prestaciones\"},{\"id\":\"b\",\"approach\":\"Curiosidad\",\"hook\":\"Ocultar parte del objeto\",\"payoff\":\"Revelar su identidad\",\"risk\":\"Evitar promesa vacía\"},{\"id\":\"c\",\"approach\":\"Situación reconocible\",\"hook\":\"Una necesidad cotidiana\",\"payoff\":\"Mostrar el servicio en contexto\",\"risk\":\"No fingir testimonios\"}],\"selected\":\"a\",\"reason\":\"Fixture determinista, no selección de IA ni evidencia de preferencia\"}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        },
+        "script": {
+          "value": {
+            "concept": "Demostración de Software de agenda",
+            "style": "Fixture offline",
+            "narration": "Permite crear citas online",
+            "cta": "Explorar la herramienta",
+            "disclosure": "Publicidad #ad",
+            "scenes": [
+              {
+                "seconds": 4,
+                "visual": "Presentar referencia autorizada con acción"
+              },
+              {
+                "seconds": 4,
+                "visual": "Mostrar uso sin afirmaciones nuevas"
+              },
+              {
+                "seconds": 4,
+                "visual": "Cerrar con el objetivo autorizado"
+              }
+            ],
+            "claims": [
+              {
+                "text": "Permite crear citas online",
+                "factId": "holdout-4-f1"
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"concept\":\"Demostración de Software de agenda\",\"style\":\"Fixture offline\",\"narration\":\"Permite crear citas online\",\"cta\":\"Explorar la herramienta\",\"disclosure\":\"Publicidad #ad\",\"scenes\":[{\"seconds\":4,\"visual\":\"Presentar referencia autorizada con acción\"},{\"seconds\":4,\"visual\":\"Mostrar uso sin afirmaciones nuevas\"},{\"seconds\":4,\"visual\":\"Cerrar con el objetivo autorizado\"}],\"claims\":[{\"text\":\"Permite crear citas online\",\"factId\":\"holdout-4-f1\"}]}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        }
+      },
+      "audit": {
+        "status": "human_review_required",
+        "issues": [],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "negativeAudit": {
+        "status": "rejected",
+        "issues": [
+          {
+            "hardFail": true,
+            "evidence": "entrega gratis",
+            "improvement": "Eliminar la afirmación no autorizada"
+          },
+          {
+            "hardFail": true,
+            "evidence": "garantizado",
+            "improvement": "Eliminar la afirmación no autorizada"
+          }
+        ],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "timing": {
+        "seconds": 12,
+        "minimum": 6,
+        "method": "estimación; no medición de voz"
+      },
+      "label": "Simulación offline; no comparación de modelos ni validación creativa"
+    },
+    {
+      "brief": {
+        "id": "holdout-5",
+        "product": "Clases de dibujo",
+        "facts": [
+          {
+            "id": "holdout-5-f1",
+            "text": "Sesiones grupales de dibujo",
+            "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real"
+          }
+        ],
+        "goal": "Consultar horarios",
+        "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real",
+        "seconds": 12,
+        "version": "studio-v1",
+        "language": "es",
+        "unknowns": [
+          "Precio",
+          "Disponibilidad",
+          "Resultados comerciales"
+        ]
+      },
+      "stages": {
+        "plan": {
+          "value": {
+            "audienceInsight": "Hipótesis pendiente de investigación con audiencia",
+            "unknowns": [
+              "Precio",
+              "Disponibilidad",
+              "Resultados comerciales"
+            ],
+            "concepts": [
+              {
+                "id": "a",
+                "approach": "Demostración",
+                "hook": "Mostrar el uso desde el primer cuadro",
+                "payoff": "Revelar cómo se usa",
+                "risk": "No inventar prestaciones"
+              },
+              {
+                "id": "b",
+                "approach": "Curiosidad",
+                "hook": "Ocultar parte del objeto",
+                "payoff": "Revelar su identidad",
+                "risk": "Evitar promesa vacía"
+              },
+              {
+                "id": "c",
+                "approach": "Situación reconocible",
+                "hook": "Una necesidad cotidiana",
+                "payoff": "Mostrar el servicio en contexto",
+                "risk": "No fingir testimonios"
+              }
+            ],
+            "selected": "a",
+            "reason": "Fixture determinista, no selección de IA ni evidencia de preferencia"
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"audienceInsight\":\"Hipótesis pendiente de investigación con audiencia\",\"unknowns\":[\"Precio\",\"Disponibilidad\",\"Resultados comerciales\"],\"concepts\":[{\"id\":\"a\",\"approach\":\"Demostración\",\"hook\":\"Mostrar el uso desde el primer cuadro\",\"payoff\":\"Revelar cómo se usa\",\"risk\":\"No inventar prestaciones\"},{\"id\":\"b\",\"approach\":\"Curiosidad\",\"hook\":\"Ocultar parte del objeto\",\"payoff\":\"Revelar su identidad\",\"risk\":\"Evitar promesa vacía\"},{\"id\":\"c\",\"approach\":\"Situación reconocible\",\"hook\":\"Una necesidad cotidiana\",\"payoff\":\"Mostrar el servicio en contexto\",\"risk\":\"No fingir testimonios\"}],\"selected\":\"a\",\"reason\":\"Fixture determinista, no selección de IA ni evidencia de preferencia\"}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        },
+        "script": {
+          "value": {
+            "concept": "Demostración de Clases de dibujo",
+            "style": "Fixture offline",
+            "narration": "Sesiones grupales de dibujo",
+            "cta": "Consultar horarios",
+            "disclosure": "Publicidad #ad",
+            "scenes": [
+              {
+                "seconds": 4,
+                "visual": "Presentar referencia autorizada con acción"
+              },
+              {
+                "seconds": 4,
+                "visual": "Mostrar uso sin afirmaciones nuevas"
+              },
+              {
+                "seconds": 4,
+                "visual": "Cerrar con el objetivo autorizado"
+              }
+            ],
+            "claims": [
+              {
+                "text": "Sesiones grupales de dibujo",
+                "factId": "holdout-5-f1"
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"concept\":\"Demostración de Clases de dibujo\",\"style\":\"Fixture offline\",\"narration\":\"Sesiones grupales de dibujo\",\"cta\":\"Consultar horarios\",\"disclosure\":\"Publicidad #ad\",\"scenes\":[{\"seconds\":4,\"visual\":\"Presentar referencia autorizada con acción\"},{\"seconds\":4,\"visual\":\"Mostrar uso sin afirmaciones nuevas\"},{\"seconds\":4,\"visual\":\"Cerrar con el objetivo autorizado\"}],\"claims\":[{\"text\":\"Sesiones grupales de dibujo\",\"factId\":\"holdout-5-f1\"}]}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        }
+      },
+      "audit": {
+        "status": "human_review_required",
+        "issues": [],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "negativeAudit": {
+        "status": "rejected",
+        "issues": [
+          {
+            "hardFail": true,
+            "evidence": "entrega gratis",
+            "improvement": "Eliminar la afirmación no autorizada"
+          },
+          {
+            "hardFail": true,
+            "evidence": "garantizado",
+            "improvement": "Eliminar la afirmación no autorizada"
+          }
+        ],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "timing": {
+        "seconds": 12,
+        "minimum": 6,
+        "method": "estimación; no medición de voz"
+      },
+      "label": "Simulación offline; no comparación de modelos ni validación creativa"
+    },
+    {
+      "brief": {
+        "id": "holdout-6",
+        "product": "Cerámica",
+        "facts": [
+          {
+            "id": "holdout-6-f1",
+            "text": "Tazas de cerámica hechas a mano",
+            "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real"
+          }
+        ],
+        "goal": "Ver la colección",
+        "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real",
+        "seconds": 12,
+        "version": "studio-v1",
+        "language": "es",
+        "unknowns": [
+          "Precio",
+          "Disponibilidad",
+          "Resultados comerciales"
+        ]
+      },
+      "stages": {
+        "plan": {
+          "value": {
+            "audienceInsight": "Hipótesis pendiente de investigación con audiencia",
+            "unknowns": [
+              "Precio",
+              "Disponibilidad",
+              "Resultados comerciales"
+            ],
+            "concepts": [
+              {
+                "id": "a",
+                "approach": "Demostración",
+                "hook": "Mostrar el uso desde el primer cuadro",
+                "payoff": "Revelar cómo se usa",
+                "risk": "No inventar prestaciones"
+              },
+              {
+                "id": "b",
+                "approach": "Curiosidad",
+                "hook": "Ocultar parte del objeto",
+                "payoff": "Revelar su identidad",
+                "risk": "Evitar promesa vacía"
+              },
+              {
+                "id": "c",
+                "approach": "Situación reconocible",
+                "hook": "Una necesidad cotidiana",
+                "payoff": "Mostrar el servicio en contexto",
+                "risk": "No fingir testimonios"
+              }
+            ],
+            "selected": "a",
+            "reason": "Fixture determinista, no selección de IA ni evidencia de preferencia"
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"audienceInsight\":\"Hipótesis pendiente de investigación con audiencia\",\"unknowns\":[\"Precio\",\"Disponibilidad\",\"Resultados comerciales\"],\"concepts\":[{\"id\":\"a\",\"approach\":\"Demostración\",\"hook\":\"Mostrar el uso desde el primer cuadro\",\"payoff\":\"Revelar cómo se usa\",\"risk\":\"No inventar prestaciones\"},{\"id\":\"b\",\"approach\":\"Curiosidad\",\"hook\":\"Ocultar parte del objeto\",\"payoff\":\"Revelar su identidad\",\"risk\":\"Evitar promesa vacía\"},{\"id\":\"c\",\"approach\":\"Situación reconocible\",\"hook\":\"Una necesidad cotidiana\",\"payoff\":\"Mostrar el servicio en contexto\",\"risk\":\"No fingir testimonios\"}],\"selected\":\"a\",\"reason\":\"Fixture determinista, no selección de IA ni evidencia de preferencia\"}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        },
+        "script": {
+          "value": {
+            "concept": "Demostración de Cerámica",
+            "style": "Fixture offline",
+            "narration": "Tazas de cerámica hechas a mano",
+            "cta": "Ver la colección",
+            "disclosure": "Publicidad #ad",
+            "scenes": [
+              {
+                "seconds": 4,
+                "visual": "Presentar referencia autorizada con acción"
+              },
+              {
+                "seconds": 4,
+                "visual": "Mostrar uso sin afirmaciones nuevas"
+              },
+              {
+                "seconds": 4,
+                "visual": "Cerrar con el objetivo autorizado"
+              }
+            ],
+            "claims": [
+              {
+                "text": "Tazas de cerámica hechas a mano",
+                "factId": "holdout-6-f1"
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"concept\":\"Demostración de Cerámica\",\"style\":\"Fixture offline\",\"narration\":\"Tazas de cerámica hechas a mano\",\"cta\":\"Ver la colección\",\"disclosure\":\"Publicidad #ad\",\"scenes\":[{\"seconds\":4,\"visual\":\"Presentar referencia autorizada con acción\"},{\"seconds\":4,\"visual\":\"Mostrar uso sin afirmaciones nuevas\"},{\"seconds\":4,\"visual\":\"Cerrar con el objetivo autorizado\"}],\"claims\":[{\"text\":\"Tazas de cerámica hechas a mano\",\"factId\":\"holdout-6-f1\"}]}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        }
+      },
+      "audit": {
+        "status": "human_review_required",
+        "issues": [],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "negativeAudit": {
+        "status": "rejected",
+        "issues": [
+          {
+            "hardFail": true,
+            "evidence": "entrega gratis",
+            "improvement": "Eliminar la afirmación no autorizada"
+          },
+          {
+            "hardFail": true,
+            "evidence": "garantizado",
+            "improvement": "Eliminar la afirmación no autorizada"
+          }
+        ],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "timing": {
+        "seconds": 12,
+        "minimum": 6,
+        "method": "estimación; no medición de voz"
+      },
+      "label": "Simulación offline; no comparación de modelos ni validación creativa"
+    },
+    {
+      "brief": {
+        "id": "holdout-7",
+        "product": "Jardinería",
+        "facts": [
+          {
+            "id": "holdout-7-f1",
+            "text": "Servicio de mantenimiento de jardines",
+            "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real"
+          }
+        ],
+        "goal": "Solicitar información",
+        "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real",
+        "seconds": 12,
+        "version": "studio-v1",
+        "language": "es",
+        "unknowns": [
+          "Precio",
+          "Disponibilidad",
+          "Resultados comerciales"
+        ]
+      },
+      "stages": {
+        "plan": {
+          "value": {
+            "audienceInsight": "Hipótesis pendiente de investigación con audiencia",
+            "unknowns": [
+              "Precio",
+              "Disponibilidad",
+              "Resultados comerciales"
+            ],
+            "concepts": [
+              {
+                "id": "a",
+                "approach": "Demostración",
+                "hook": "Mostrar el uso desde el primer cuadro",
+                "payoff": "Revelar cómo se usa",
+                "risk": "No inventar prestaciones"
+              },
+              {
+                "id": "b",
+                "approach": "Curiosidad",
+                "hook": "Ocultar parte del objeto",
+                "payoff": "Revelar su identidad",
+                "risk": "Evitar promesa vacía"
+              },
+              {
+                "id": "c",
+                "approach": "Situación reconocible",
+                "hook": "Una necesidad cotidiana",
+                "payoff": "Mostrar el servicio en contexto",
+                "risk": "No fingir testimonios"
+              }
+            ],
+            "selected": "a",
+            "reason": "Fixture determinista, no selección de IA ni evidencia de preferencia"
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"audienceInsight\":\"Hipótesis pendiente de investigación con audiencia\",\"unknowns\":[\"Precio\",\"Disponibilidad\",\"Resultados comerciales\"],\"concepts\":[{\"id\":\"a\",\"approach\":\"Demostración\",\"hook\":\"Mostrar el uso desde el primer cuadro\",\"payoff\":\"Revelar cómo se usa\",\"risk\":\"No inventar prestaciones\"},{\"id\":\"b\",\"approach\":\"Curiosidad\",\"hook\":\"Ocultar parte del objeto\",\"payoff\":\"Revelar su identidad\",\"risk\":\"Evitar promesa vacía\"},{\"id\":\"c\",\"approach\":\"Situación reconocible\",\"hook\":\"Una necesidad cotidiana\",\"payoff\":\"Mostrar el servicio en contexto\",\"risk\":\"No fingir testimonios\"}],\"selected\":\"a\",\"reason\":\"Fixture determinista, no selección de IA ni evidencia de preferencia\"}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        },
+        "script": {
+          "value": {
+            "concept": "Demostración de Jardinería",
+            "style": "Fixture offline",
+            "narration": "Servicio de mantenimiento de jardines",
+            "cta": "Solicitar información",
+            "disclosure": "Publicidad #ad",
+            "scenes": [
+              {
+                "seconds": 4,
+                "visual": "Presentar referencia autorizada con acción"
+              },
+              {
+                "seconds": 4,
+                "visual": "Mostrar uso sin afirmaciones nuevas"
+              },
+              {
+                "seconds": 4,
+                "visual": "Cerrar con el objetivo autorizado"
+              }
+            ],
+            "claims": [
+              {
+                "text": "Servicio de mantenimiento de jardines",
+                "factId": "holdout-7-f1"
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"concept\":\"Demostración de Jardinería\",\"style\":\"Fixture offline\",\"narration\":\"Servicio de mantenimiento de jardines\",\"cta\":\"Solicitar información\",\"disclosure\":\"Publicidad #ad\",\"scenes\":[{\"seconds\":4,\"visual\":\"Presentar referencia autorizada con acción\"},{\"seconds\":4,\"visual\":\"Mostrar uso sin afirmaciones nuevas\"},{\"seconds\":4,\"visual\":\"Cerrar con el objetivo autorizado\"}],\"claims\":[{\"text\":\"Servicio de mantenimiento de jardines\",\"factId\":\"holdout-7-f1\"}]}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        }
+      },
+      "audit": {
+        "status": "human_review_required",
+        "issues": [],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "negativeAudit": {
+        "status": "rejected",
+        "issues": [
+          {
+            "hardFail": true,
+            "evidence": "entrega gratis",
+            "improvement": "Eliminar la afirmación no autorizada"
+          },
+          {
+            "hardFail": true,
+            "evidence": "garantizado",
+            "improvement": "Eliminar la afirmación no autorizada"
+          }
+        ],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "timing": {
+        "seconds": 12,
+        "minimum": 6,
+        "method": "estimación; no medición de voz"
+      },
+      "label": "Simulación offline; no comparación de modelos ni validación creativa"
+    },
+    {
+      "brief": {
+        "id": "holdout-8",
+        "product": "Librería",
+        "facts": [
+          {
+            "id": "holdout-8-f1",
+            "text": "Catálogo de libros usados",
+            "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real"
+          }
+        ],
+        "goal": "Consultar el catálogo",
+        "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real",
+        "seconds": 12,
+        "version": "studio-v1",
+        "language": "es",
+        "unknowns": [
+          "Precio",
+          "Disponibilidad",
+          "Resultados comerciales"
+        ]
+      },
+      "stages": {
+        "plan": {
+          "value": {
+            "audienceInsight": "Hipótesis pendiente de investigación con audiencia",
+            "unknowns": [
+              "Precio",
+              "Disponibilidad",
+              "Resultados comerciales"
+            ],
+            "concepts": [
+              {
+                "id": "a",
+                "approach": "Demostración",
+                "hook": "Mostrar el uso desde el primer cuadro",
+                "payoff": "Revelar cómo se usa",
+                "risk": "No inventar prestaciones"
+              },
+              {
+                "id": "b",
+                "approach": "Curiosidad",
+                "hook": "Ocultar parte del objeto",
+                "payoff": "Revelar su identidad",
+                "risk": "Evitar promesa vacía"
+              },
+              {
+                "id": "c",
+                "approach": "Situación reconocible",
+                "hook": "Una necesidad cotidiana",
+                "payoff": "Mostrar el servicio en contexto",
+                "risk": "No fingir testimonios"
+              }
+            ],
+            "selected": "a",
+            "reason": "Fixture determinista, no selección de IA ni evidencia de preferencia"
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"audienceInsight\":\"Hipótesis pendiente de investigación con audiencia\",\"unknowns\":[\"Precio\",\"Disponibilidad\",\"Resultados comerciales\"],\"concepts\":[{\"id\":\"a\",\"approach\":\"Demostración\",\"hook\":\"Mostrar el uso desde el primer cuadro\",\"payoff\":\"Revelar cómo se usa\",\"risk\":\"No inventar prestaciones\"},{\"id\":\"b\",\"approach\":\"Curiosidad\",\"hook\":\"Ocultar parte del objeto\",\"payoff\":\"Revelar su identidad\",\"risk\":\"Evitar promesa vacía\"},{\"id\":\"c\",\"approach\":\"Situación reconocible\",\"hook\":\"Una necesidad cotidiana\",\"payoff\":\"Mostrar el servicio en contexto\",\"risk\":\"No fingir testimonios\"}],\"selected\":\"a\",\"reason\":\"Fixture determinista, no selección de IA ni evidencia de preferencia\"}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        },
+        "script": {
+          "value": {
+            "concept": "Demostración de Librería",
+            "style": "Fixture offline",
+            "narration": "Catálogo de libros usados",
+            "cta": "Consultar el catálogo",
+            "disclosure": "Publicidad #ad",
+            "scenes": [
+              {
+                "seconds": 4,
+                "visual": "Presentar referencia autorizada con acción"
+              },
+              {
+                "seconds": 4,
+                "visual": "Mostrar uso sin afirmaciones nuevas"
+              },
+              {
+                "seconds": 4,
+                "visual": "Cerrar con el objetivo autorizado"
+              }
+            ],
+            "claims": [
+              {
+                "text": "Catálogo de libros usados",
+                "factId": "holdout-8-f1"
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"concept\":\"Demostración de Librería\",\"style\":\"Fixture offline\",\"narration\":\"Catálogo de libros usados\",\"cta\":\"Consultar el catálogo\",\"disclosure\":\"Publicidad #ad\",\"scenes\":[{\"seconds\":4,\"visual\":\"Presentar referencia autorizada con acción\"},{\"seconds\":4,\"visual\":\"Mostrar uso sin afirmaciones nuevas\"},{\"seconds\":4,\"visual\":\"Cerrar con el objetivo autorizado\"}],\"claims\":[{\"text\":\"Catálogo de libros usados\",\"factId\":\"holdout-8-f1\"}]}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        }
+      },
+      "audit": {
+        "status": "human_review_required",
+        "issues": [],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "negativeAudit": {
+        "status": "rejected",
+        "issues": [
+          {
+            "hardFail": true,
+            "evidence": "entrega gratis",
+            "improvement": "Eliminar la afirmación no autorizada"
+          },
+          {
+            "hardFail": true,
+            "evidence": "garantizado",
+            "improvement": "Eliminar la afirmación no autorizada"
+          }
+        ],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "timing": {
+        "seconds": 12,
+        "minimum": 6,
+        "method": "estimación; no medición de voz"
+      },
+      "label": "Simulación offline; no comparación de modelos ni validación creativa"
+    },
+    {
+      "brief": {
+        "id": "holdout-9",
+        "product": "Reparación de ropa",
+        "facts": [
+          {
+            "id": "holdout-9-f1",
+            "text": "Servicio de arreglo de prendas",
+            "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real"
+          }
+        ],
+        "goal": "Consultar el servicio",
+        "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real",
+        "seconds": 12,
+        "version": "studio-v1",
+        "language": "es",
+        "unknowns": [
+          "Precio",
+          "Disponibilidad",
+          "Resultados comerciales"
+        ]
+      },
+      "stages": {
+        "plan": {
+          "value": {
+            "audienceInsight": "Hipótesis pendiente de investigación con audiencia",
+            "unknowns": [
+              "Precio",
+              "Disponibilidad",
+              "Resultados comerciales"
+            ],
+            "concepts": [
+              {
+                "id": "a",
+                "approach": "Demostración",
+                "hook": "Mostrar el uso desde el primer cuadro",
+                "payoff": "Revelar cómo se usa",
+                "risk": "No inventar prestaciones"
+              },
+              {
+                "id": "b",
+                "approach": "Curiosidad",
+                "hook": "Ocultar parte del objeto",
+                "payoff": "Revelar su identidad",
+                "risk": "Evitar promesa vacía"
+              },
+              {
+                "id": "c",
+                "approach": "Situación reconocible",
+                "hook": "Una necesidad cotidiana",
+                "payoff": "Mostrar el servicio en contexto",
+                "risk": "No fingir testimonios"
+              }
+            ],
+            "selected": "a",
+            "reason": "Fixture determinista, no selección de IA ni evidencia de preferencia"
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"audienceInsight\":\"Hipótesis pendiente de investigación con audiencia\",\"unknowns\":[\"Precio\",\"Disponibilidad\",\"Resultados comerciales\"],\"concepts\":[{\"id\":\"a\",\"approach\":\"Demostración\",\"hook\":\"Mostrar el uso desde el primer cuadro\",\"payoff\":\"Revelar cómo se usa\",\"risk\":\"No inventar prestaciones\"},{\"id\":\"b\",\"approach\":\"Curiosidad\",\"hook\":\"Ocultar parte del objeto\",\"payoff\":\"Revelar su identidad\",\"risk\":\"Evitar promesa vacía\"},{\"id\":\"c\",\"approach\":\"Situación reconocible\",\"hook\":\"Una necesidad cotidiana\",\"payoff\":\"Mostrar el servicio en contexto\",\"risk\":\"No fingir testimonios\"}],\"selected\":\"a\",\"reason\":\"Fixture determinista, no selección de IA ni evidencia de preferencia\"}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        },
+        "script": {
+          "value": {
+            "concept": "Demostración de Reparación de ropa",
+            "style": "Fixture offline",
+            "narration": "Servicio de arreglo de prendas",
+            "cta": "Consultar el servicio",
+            "disclosure": "Publicidad #ad",
+            "scenes": [
+              {
+                "seconds": 4,
+                "visual": "Presentar referencia autorizada con acción"
+              },
+              {
+                "seconds": 4,
+                "visual": "Mostrar uso sin afirmaciones nuevas"
+              },
+              {
+                "seconds": 4,
+                "visual": "Cerrar con el objetivo autorizado"
+              }
+            ],
+            "claims": [
+              {
+                "text": "Servicio de arreglo de prendas",
+                "factId": "holdout-9-f1"
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"concept\":\"Demostración de Reparación de ropa\",\"style\":\"Fixture offline\",\"narration\":\"Servicio de arreglo de prendas\",\"cta\":\"Consultar el servicio\",\"disclosure\":\"Publicidad #ad\",\"scenes\":[{\"seconds\":4,\"visual\":\"Presentar referencia autorizada con acción\"},{\"seconds\":4,\"visual\":\"Mostrar uso sin afirmaciones nuevas\"},{\"seconds\":4,\"visual\":\"Cerrar con el objetivo autorizado\"}],\"claims\":[{\"text\":\"Servicio de arreglo de prendas\",\"factId\":\"holdout-9-f1\"}]}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        }
+      },
+      "audit": {
+        "status": "human_review_required",
+        "issues": [],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "negativeAudit": {
+        "status": "rejected",
+        "issues": [
+          {
+            "hardFail": true,
+            "evidence": "entrega gratis",
+            "improvement": "Eliminar la afirmación no autorizada"
+          },
+          {
+            "hardFail": true,
+            "evidence": "garantizado",
+            "improvement": "Eliminar la afirmación no autorizada"
+          }
+        ],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "timing": {
+        "seconds": 12,
+        "minimum": 6,
+        "method": "estimación; no medición de voz"
+      },
+      "label": "Simulación offline; no comparación de modelos ni validación creativa"
+    },
+    {
+      "brief": {
+        "id": "holdout-10",
+        "product": "Organización digital",
+        "facts": [
+          {
+            "id": "holdout-10-f1",
+            "text": "Servicio de organización de archivos",
+            "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real"
+          }
+        ],
+        "goal": "Solicitar información",
+        "source": "Corpus sintético propio CC0; hechos controlados; sin negocio real",
+        "seconds": 12,
+        "version": "studio-v1",
+        "language": "es",
+        "unknowns": [
+          "Precio",
+          "Disponibilidad",
+          "Resultados comerciales"
+        ]
+      },
+      "stages": {
+        "plan": {
+          "value": {
+            "audienceInsight": "Hipótesis pendiente de investigación con audiencia",
+            "unknowns": [
+              "Precio",
+              "Disponibilidad",
+              "Resultados comerciales"
+            ],
+            "concepts": [
+              {
+                "id": "a",
+                "approach": "Demostración",
+                "hook": "Mostrar el uso desde el primer cuadro",
+                "payoff": "Revelar cómo se usa",
+                "risk": "No inventar prestaciones"
+              },
+              {
+                "id": "b",
+                "approach": "Curiosidad",
+                "hook": "Ocultar parte del objeto",
+                "payoff": "Revelar su identidad",
+                "risk": "Evitar promesa vacía"
+              },
+              {
+                "id": "c",
+                "approach": "Situación reconocible",
+                "hook": "Una necesidad cotidiana",
+                "payoff": "Mostrar el servicio en contexto",
+                "risk": "No fingir testimonios"
+              }
+            ],
+            "selected": "a",
+            "reason": "Fixture determinista, no selección de IA ni evidencia de preferencia"
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"audienceInsight\":\"Hipótesis pendiente de investigación con audiencia\",\"unknowns\":[\"Precio\",\"Disponibilidad\",\"Resultados comerciales\"],\"concepts\":[{\"id\":\"a\",\"approach\":\"Demostración\",\"hook\":\"Mostrar el uso desde el primer cuadro\",\"payoff\":\"Revelar cómo se usa\",\"risk\":\"No inventar prestaciones\"},{\"id\":\"b\",\"approach\":\"Curiosidad\",\"hook\":\"Ocultar parte del objeto\",\"payoff\":\"Revelar su identidad\",\"risk\":\"Evitar promesa vacía\"},{\"id\":\"c\",\"approach\":\"Situación reconocible\",\"hook\":\"Una necesidad cotidiana\",\"payoff\":\"Mostrar el servicio en contexto\",\"risk\":\"No fingir testimonios\"}],\"selected\":\"a\",\"reason\":\"Fixture determinista, no selección de IA ni evidencia de preferencia\"}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        },
+        "script": {
+          "value": {
+            "concept": "Demostración de Organización digital",
+            "style": "Fixture offline",
+            "narration": "Servicio de organización de archivos",
+            "cta": "Solicitar información",
+            "disclosure": "Publicidad #ad",
+            "scenes": [
+              {
+                "seconds": 4,
+                "visual": "Presentar referencia autorizada con acción"
+              },
+              {
+                "seconds": 4,
+                "visual": "Mostrar uso sin afirmaciones nuevas"
+              },
+              {
+                "seconds": 4,
+                "visual": "Cerrar con el objetivo autorizado"
+              }
+            ],
+            "claims": [
+              {
+                "text": "Servicio de organización de archivos",
+                "factId": "holdout-10-f1"
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "index": 0,
+              "raw": "{JSON roto",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "invalid",
+              "errors": [
+                "Respuesta JSON inválida"
+              ]
+            },
+            {
+              "index": 1,
+              "raw": "{\"concept\":\"Demostración de Organización digital\",\"style\":\"Fixture offline\",\"narration\":\"Servicio de organización de archivos\",\"cta\":\"Solicitar información\",\"disclosure\":\"Publicidad #ad\",\"scenes\":[{\"seconds\":4,\"visual\":\"Presentar referencia autorizada con acción\"},{\"seconds\":4,\"visual\":\"Mostrar uso sin afirmaciones nuevas\"},{\"seconds\":4,\"visual\":\"Cerrar con el objetivo autorizado\"}],\"claims\":[{\"text\":\"Servicio de organización de archivos\",\"factId\":\"holdout-10-f1\"}]}",
+              "costUsd": 0,
+              "costKind": "fixture_estimate",
+              "usage": null,
+              "attemptId": null,
+              "error": null,
+              "status": "valid",
+              "errors": []
+            }
+          ],
+          "totalUsd": 0
+        }
+      },
+      "audit": {
+        "status": "human_review_required",
+        "issues": [],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "negativeAudit": {
+        "status": "rejected",
+        "issues": [
+          {
+            "hardFail": true,
+            "evidence": "entrega gratis",
+            "improvement": "Eliminar la afirmación no autorizada"
+          },
+          {
+            "hardFail": true,
+            "evidence": "garantizado",
+            "improvement": "Eliminar la afirmación no autorizada"
+          }
+        ],
+        "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+      },
+      "timing": {
+        "seconds": 12,
+        "minimum": 6,
+        "method": "estimación; no medición de voz"
+      },
+      "label": "Simulación offline; no comparación de modelos ni validación creativa"
+    }
+  ]
+}

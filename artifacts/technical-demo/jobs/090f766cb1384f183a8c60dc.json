@@ -1,0 +1,26 @@
+{
+  "id": "090f766cb1384f183a8c60dc",
+  "version": "studio-v1",
+  "scene": {
+    "id": "shot-2",
+    "asset": "scene-2.mp4",
+    "trimStart": 0,
+    "seconds": 4,
+    "caption": "La identidad sigue en escena.",
+    "action": "La botella sube y baja suavemente",
+    "fixture": "scene-2.mp4",
+    "fixtureSha256": "b8cb71265f657f5b180ab4d1621039f322e66ebfdd2c7913e67d19accd5b7880",
+    "referenceId": "bottle-reference-v1",
+    "creatorId": "technical-demo"
+  },
+  "status": "SUCCEEDED",
+  "attempts": [
+    {
+      "index": 0,
+      "status": "SUCCEEDED",
+      "costUsd": 0
+    }
+  ],
+  "costUsd": 0,
+  "artifact": "scene-2.mp4"
+}

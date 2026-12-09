@@ -1,0 +1,25 @@
+{
+  "id": "70352f71258aab44baddc96c",
+  "version": "studio-v1",
+  "scene": {
+    "id": "shot-3",
+    "asset": "scene-3.mp4",
+    "trimStart": 0,
+    "seconds": 4,
+    "caption": "Consulta el producto.",
+    "action": "La botella regresa al centro",
+    "fixture": "scene-3.mp4",
+    "referenceId": "bottle-reference-v1",
+    "creatorId": "technical-demo"
+  },
+  "status": "SUCCEEDED",
+  "attempts": [
+    {
+      "index": 0,
+      "status": "SUCCEEDED",
+      "costUsd": 0
+    }
+  ],
+  "costUsd": 0,
+  "artifact": "scene-3.mp4"
+}

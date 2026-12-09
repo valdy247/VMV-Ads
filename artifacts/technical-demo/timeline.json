@@ -1,0 +1,33 @@
+{
+  "id": "demo-timeline-v1",
+  "version": "studio-v1",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "shot-1",
+      "asset": "scene-1.mp4",
+      "trimStart": 0,
+      "seconds": 4,
+      "caption": "Una botella, tres movimientos.",
+      "action": "La botella entra en cuadro de izquierda a derecha"
+    },
+    {
+      "id": "shot-2",
+      "asset": "scene-2.mp4",
+      "trimStart": 0,
+      "seconds": 4,
+      "caption": "La identidad sigue en escena.",
+      "action": "La botella sube y baja suavemente"
+    },
+    {
+      "id": "shot-3",
+      "asset": "scene-3.mp4",
+      "trimStart": 0,
+      "seconds": 4,
+      "caption": "Consulta el producto.",
+      "action": "La botella regresa al centro"
+    }
+  ]
+}
