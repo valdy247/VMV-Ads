@@ -1,0 +1,22 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VMV · Taller audiovisual</title>
+<style>body{max-width:960px;margin:30px auto;padding:0 20px;font:17px/1.6 system-ui;color:#15263c;background:#f4f6fa}video{display:block;max-width:100%;width:320px;background:#111}img{max-width:100%;height:auto}section{background:white;padding:22px;margin:20px 0;border-radius:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#174f9c}h1,h2{line-height:1.2}.tag{background:#fff1cd;padding:12px}select,button{font:inherit;padding:8px}li{margin-bottom:10px}</style>
+<h1>Taller audiovisual VMV</h1><p><a href="index.html">Comparar y evaluar los nueve guiones históricos</a></p>
+<p class="tag">Experimental. Ningún video comercial de IA validado. Las simulaciones no prueban fidelidad del producto ni eficacia publicitaria.</p>
+<p id="status" role="status">Cargando artefactos existentes…</p>
+<main><section id="demo" hidden><h2>Demostración técnica en movimiento</h2><p>No es video comercial generado por IA. Producto procedural propio, sin marca. Audio: tono de prueba, sin locución.</p>
+<video id="video" controls preload="metadata" aria-label="Demostración técnica de una botella azul"><track kind="captions" src="demo/captions.vtt" srclang="es" label="Español"></video>
+<p><a href="demo/demo.mp4" download>Descargar MP4 técnico</a> · <a href="demo/inspection.json">Inspección y comandos</a> · <a href="demo/report.json">Trazabilidad completa</a></p>
+<p id="metrics"></p><h3>Referencia sintética propia</h3><img src="demo/reference.png" width="180" alt="Referencia: cuerpo azul rectangular y tapa gris"><h3>Storyboard</h3><ol id="shots"></ol>
+<details><summary>Trabajos y costes registrados</summary><pre id="jobs"></pre></details><details><summary>Fotogramas de control</summary><img src="demo/contact.png" alt="Seis fotogramas de control del render técnico"></details></section>
+<section><h2>Corpus de validación offline</h2><p>Diez briefs sintéticos inéditos respecto a las rondas históricas. Las respuestas se construyen mediante fixtures; no hay comparación de modelos. El filtro de afirmaciones es limitado y exige revisión humana.</p><p id="corpusStatus"></p><label>Caso <select id="cases"></select></label><pre id="brief"></pre><p id="checks"></p></section></main>
+<script type="module">
+const $=id=>document.getElementById(id);
+try{const res=await fetch('studio.json');if(!res.ok)throw Error();const data=await res.json();
+if(data.demo){const r=data.demo.report,i=r.inspection;$('demo').hidden=false;$('video').src=data.demo.path;$('metrics').textContent=`${i.width}×${i.height} · ${i.duration} s · ${i.frames} fotogramas · ${i.audio} · Pico ${i.maxVolumeDb} dB · Coste externo $0.00 · Revisión comercial pendiente`;
+$('shots').replaceChildren(...r.storyboard.shots.map(s=>{const li=document.createElement('li');li.textContent=`${s.seconds} s: ${s.action}. Cámara: ${s.camera}. Propósito: ${s.purpose}. Continuidad: ${s.continuityIn} → ${s.continuityOut}`;return li;}));
+$('jobs').textContent=JSON.stringify(r.jobs.map(j=>({id:j.id,status:j.status,attempts:j.attempts.length,costUsd:j.costUsd})),null,2);}
+if(data.corpus){const c=data.corpus;$('corpusStatus').textContent=`${c.cases} casos; ${c.validRepairs} reparaciones válidas; ${c.negativeDetected} negativos detectados; ${c.paidCalls} llamadas pagadas.`;
+$('cases').replaceChildren(...c.rows.map((r,i)=>{const o=document.createElement('option');o.value=i;o.textContent=r.brief.product;return o;}));const show=()=>{const r=c.rows[Number($('cases').value)];$('brief').textContent=JSON.stringify(r.brief,null,2);$('checks').textContent=`Guion: ${r.audit.status==='rejected'?'Rechazado':'Requiere revisión humana'}. Negativo deliberado: ${r.negativeAudit.issues.map(i=>i.evidence).join('; ')}.`;};$('cases').onchange=show;show();}
+$('status').textContent=data.demo?'Artefacto técnico disponible; no hay generación comercial aprobada.':'Sin MP4 disponible. Ejecuta npm run render:demo localmente.';
+}catch{$('status').textContent='No se pudieron cargar los artefactos. Ejecuta npm run build y npm run serve.';}
+</script></html>

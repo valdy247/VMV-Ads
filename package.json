@@ -7,9 +7,15 @@
     "node": ">=22"
   },
   "scripts": {
+    "build": "node lab/build-viewer.mjs && node studio/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:offline": "node studio/corpus.mjs",
+    "render:demo": "node studio/demo.mjs",
+    "serve": "node studio/serve.mjs",
     "test:gateway": "node --experimental-strip-types --env-file=.env.local index.ts"
   },
   "dependencies": {
-    "ai": "7.0.183"
+    "ai": "7.0.183",
+    "zod": "4.6.7"
   }
 }

@@ -5,3 +5,9 @@ node_modules/
 .vercel/
 .next/
 *.log
+public/
+artifacts/**/font.ttf
+artifacts/**/caption-*.txt
+artifacts/**/notice.txt
+artifacts/**/jobs/*.lock
+artifacts/**/jobs/*.tmp
