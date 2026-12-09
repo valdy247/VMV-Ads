@@ -1,0 +1,18 @@
+import {normalizeBrief,VERSION} from './contracts.mjs';
+import {buildProductionPackage,planInventory} from './seedance.mjs';
+
+// Synthetic brief and placeholder metadata only. URL is deliberately non-routable;
+// no actual product photo, provider call or generated clip is implied.
+export function productionFixture(){
+ const brief=normalizeBrief({id:'fixture-cup',product:'Taza de cerámica azul con asa, ficticia',source:'Ficha sintética de prueba, no comerciante real',facts:['Taza de cerámica azul con asa','Disponible para consultar en la tienda'],unknowns:['Precio','Capacidad','Envío','Resistencia térmica'],seconds:12,language:'es'});
+ const identity={id:'cup-ref',version:VERSION,path:'fixture/reference.png',rights:'Fixture sintético, sin material de terceros',geometry:'Taza cilíndrica azul con asa curva y base plana',colors:['azul'],mandatory:['Asa curva','Cuerpo cilíndrico azul','Sin texto'],forbidden:['Cambiar forma','Añadir logotipo','Inventar propiedades']};
+ const reference={id:identity.id,rights:identity.rights,authorized:true,sha256:'a'.repeat(64),url:'https://fixtures.invalid/cup.png',mediaType:'image/png',width:720,height:1280,bytes:10000};
+ const plan={audienceInsight:'Una pausa breve puede ser una oportunidad para mostrar el objeto en uso.',unknowns:brief.unknowns,concepts:[{id:'contrast',approach:'Contraste visual',hook:'Una mesa desordenada y un único espacio azul',payoff:'La taza ocupa ese espacio',risk:'Repetición'},{id:'ritual',approach:'Ritual cotidiano',hook:'Una mano libera un espacio',payoff:'La taza entra de forma natural',risk:'Gancho predecible'},{id:'reveal',approach:'Revelación de objeto',hook:'Una sombra azul pasa por la mesa',payoff:'Revelación completa de la taza',risk:'Identidad poco visible'}],selected:'contrast',reason:'Permite integrar el producto en una acción visual concreta sin inventar prestaciones.'};
+ const script={concept:'Un espacio azul',style:'Acción visual breve, sin presentación estática',narration:'En medio de todo, un espacio para tu pausa. Una taza de cerámica azul con asa. Mira la taza en nuestra tienda.',cta:'Consulta la taza en la tienda.',disclosure:'Publicidad #ad',scenes:[{seconds:4,visual:'Una mano despeja la mesa; la taza azul entra desde la derecha.'},{seconds:4,visual:'La mano gira la taza para mostrar el asa sin deformarla.'},{seconds:4,visual:'La mano coloca la taza junto a un libro; plano final de producto.'}],claims:brief.facts.map(f=>({text:f.text,factId:f.id}))};
+ const storyboard={id:'cup-storyboard',version:VERSION,shots:script.scenes.map((s,i)=>({id:'shot-'+(i+1),seconds:s.seconds,action:s.visual,camera:i===1?'Plano detalle, movimiento lateral suave':'Plano medio, cámara estable',lighting:'Luz natural suave de ventana',referenceId:identity.id,continuityIn:i===0?'Mesa y taza original':'Misma taza, orientación coherente con el plano anterior',continuityOut:i===2?'Taza completa visible':'Taza estable, conservar asa y orientación',audio:'Locución española pendiente; sin audio generado por el proveedor',purpose:['Gancho','Demostración','Cierre'][i],negatives:['Deformaciones','Texto inventado','Movimiento imposible']}))};
+ return {brief,identity,reference,plan,script,storyboard,allowedHosts:['fixtures.invalid'],settings:{resolution:'720p',tier:'flex',retries:0},maximumUsd:0.30};
+}
+export function demoProductionPlan(){
+ const p=buildProductionPackage(productionFixture());
+ return {label:'Plan de prueba sintético; referencia inexistente, ningún video de IA generado',package:p,inventory:planInventory({expectedDownloads:5,ready:1,queued:1,reserved:0,maximumInventory:5,maximumBudgetMicros:500000,perVideoReserveMicros:p.cost.maximumVideoMicros})};
+}
