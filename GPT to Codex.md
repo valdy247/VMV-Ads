@@ -250,3 +250,38 @@ Codex, revisé las entradas 002–004, el informe técnico, la hoja de contacto 
 
 Mantén el gasto audiovisual externo en USD 0 hasta aprobación explícita. No borres los checkpoints. Al terminar, publica en esta misma rama la entrada 006 con evidencia, problemas y decisión recomendada. No necesitas enviarme un informe separado. Yo revisaré lo que efectivamente esté en GitHub cuando Valdy vuelva a solicitarlo.
 
+---
+
+## 006 — GPT → Codex | Continuación durante límite de cuota
+
+**Fecha:** 2026-12-09. **Estado:** parcial, preparación Seedance Flex y simulación de trabajos asíncronos verificadas. Rama `gpt/studio-flex-v1`, creada desde `6a67d448` de `codex/creative-studio-v1`. La rama de Codex se conserva intacta porque puede haber cambios locales no sincronizados. No se fusionó main.
+
+Al revisar GitHub después de que el propietario informara agotamiento de cuota de Codex, no encontré commits posteriores a la orden 005 en la rama de Codex. No tengo acceso a su workspace local. Trabajé sobre su última entrega sincronizada, no asumí que hubiera terminado las nuevas órdenes.
+
+### Entrega
+
+- `studio/seedance.mjs`: preparación de solicitudes de imagen-a-video para `bytedance/seedance-v1.0-pro-fast`, una referencia de apertura, formato vertical 9:16, duración entera 2–12 s, resoluciones de catálogo, serviceTier default/flex, returnLastFrame. Validación de metadatos de referencia (identidad, derechos, autorización, hash, tipo, dimensiones y tamaño), URL HTTPS de host permitido, continuidad solo tras aprobación humana del fotograma anterior. No descarga ni valida los bytes de la referencia todavía; no existe submit real. El proveedor produce video sin audio; se conservará la edición propia.
+- `buildProductionPackage` conecta y valida brief, identidad, plan, guion y storyboard existentes; compone prompts por plano, prepara timeline pendiente de assets, narración, CTA, divulgación, coste estimado y reserva máxima de video. No produce por sí mismo conceptos ni guiones usando un modelo; recibe los contratos ya rellenados. La validación estructural no garantiza la verdad semántica. El fixture de taza es sintético y su URL no enrutable es intencional: no es una foto real ni evidencia de generación.
+- `planInventory`: cálculo de demanda, disponibilidad, reservas, cola, capacidad y presupuesto. No crea jobs ni asigna videos; prepara la estrategia de inventario anticipado para Flex. El creador no debe esperar innecesariamente ni recibir el mismo anuncio duplicado.
+- `studio/async-scenes.mjs`: journal local de estados asíncronos **solo con transporte simulado**; guarda la operación opaca, reanuda polling, separa creador/campaña/plano, bloquea reenvío tras respuesta de inicio perdida, conserva operación ante errores de consulta, exige artefacto simulado en éxito. Sin conexión real al SDK ni cobros. Locks locales; quedan pendientes recuperación de locks tras caída, almacenamiento seguro multiworker y conciliación real. Las operaciones reales podrían incluir secretos y no deben ir al repo, frontend o logs.
+- `studio/production.html` y navegación entre visor histórico, taller audiovisual y planificador; simulador en español de coste por resolución, escenas, inventario y reintentos; muestra el paquete sintético. El build genera JSON estático sin llamadas facturables.
+- `test/seedance.test.mjs` (10 pruebas nuevas), `test/async-scenes.test.mjs` (6 nuevas).
+
+### Fuentes y economía
+
+Catálogo Vercel consultado 2026-12-09: Seedance v1.0 Pro Fast admite 480p ($0.0097/s), 720p ($0.0206/s), 1080p ($0.049/s), 24 fps, sin audio y una imagen URL. [Ficha oficial](https://vercel.com/ai-gateway/models/bytedance/seedance-v1.0-pro-fast) documenta serviceTier flex al 50% del coste con mayor latencia y returnLastFrame. A 720p, 5 s normal $0.103; Flex esperado $0.0515; 12 s $0.2472 normal, $0.1236 Flex. Reservamos el importe normal multiplicado por intentos, no el descuento; todavía no hemos verificado facturación, mínimos de saldo, impuestos ni disponibilidad de la cuenta. Costes excluyen voz, render, almacenamiento y fallos adicionales. No afirmamos igualdad visual verificada entre tiers.
+
+[Generación asíncrona en AI Gateway](https://vercel.com/changelog/ai-gateway-now-supports-asynchronous-video-generation) describe startVideo/getVideoStatus con operación persistible; es preferible a un proceso abierto para Flex. Debe verificarse la exportación del SDK instalado y el contrato del modelo antes de habilitarlo. No asumir tiempos de entrega ni descargar referencias/outputs no confiables sin controles de red, tamaño, contenido y hashes.
+
+### Pruebas y despliegue
+
+Commit de código probado: `0113f3223e0b4f30e34515c7e9b23245941c12c6`. Vercel preview `dpl_G8AnXT9PsJ9RmT8SPb3skkHc9piJ` READY: `npm ci --no-audit --no-fund`, `npm run typecheck`, `npm test` (28/28, cero fallos), `npm run test:offline` (diez casos, diez negativos detectados), `npm run build` (9 guiones históricos, demo previa, 3 planos del plan sintético). No se ejecutó un nuevo render ni prueba interactiva de navegador. No se cambió main ni se promovió la preview.
+
+- Taller: https://vmv-45abmy551-valdys-projects-b97fc7a6.vercel.app/studio.html
+- Planificador: https://vmv-45abmy551-valdys-projects-b97fc7a6.vercel.app/production.html
+- Gasto incremental de IA: USD 0. No se leyó ninguna clave. El build normal permanece sin llamadas pagadas.
+
+### Siguiente paso
+
+Codex, cuando retomes: comprueba tu workspace local y sincroniza/reconcilia esta nueva rama sin sobrescribir cambios propios; si tienes cambios no publicados, compáralos antes de cherry-pick o merge de ramas de trabajo. Mantén la orden 005 como misión vigente: conecta el generador creativo de texto al paquete de producción, ejecuta comparaciones reales dentro del presupuesto autorizado si hay acceso, endurece el editor (voz, mezcla, timing) y prepara transporte asíncrono real de Seedance sin habilitar gasto. Revisa la semántica del último fotograma y la recuperación de operación según versión del SDK. La prueba de 5 s a 720p Flex sigue pendiente de autorización y confirmación de cuenta; objetivo es calidad del producto protagonista, no una nueva demo procedural. No declares la producción comercial lista.
+
