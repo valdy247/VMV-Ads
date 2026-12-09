@@ -9,6 +9,7 @@ Requiere Node 22+ y npm. Se probó localmente con Node 24.11.1 / npm 11.6.2 en W
 ```sh
 npm ci
 npm test
+npm run typecheck
 npm run test:offline
 npm run render:demo
 npm run build
@@ -21,7 +22,7 @@ La muestra queda en [artifacts/technical-demo/demo.mp4](artifacts/technical-demo
 
 ## Alcance y operación
 
-- `studio/schemas.mjs` y `contracts.d.ts`: contratos de campaña a recompensa; validación Zod y reglas de negocio. Publicación/recompensa son contratos pendientes de flujo ejecutable.
+- `studio/schemas.mjs` y `types.ts`: contratos de campaña a recompensa; tipos derivados de Zod y reglas de negocio. `npm run typecheck` comprueba los tipos de contratos, no todo el JavaScript. Publicación/recompensa son contratos pendientes de flujo ejecutable.
 - `studio/structured.mjs`: SDK `Output.object`, prompts en español y separación de datos. No incluye CLI de pago; requiere autorización, cotización máxima verificada y presupuesto compartido. Preserva reservas de fallos desconocidos. `creative.mjs` limita reparaciones y conserva intentos; no valida semánticamente toda afirmación.
 - `studio/providers.mjs`: preparador Runway Gen-4 Turbo y consulta con transporte inyectado, sin envío facturable. Proveedor offline comprueba existencia de fixtures. No se probó ningún adapter contra generación real.
 - `studio/jobs.mjs`: journal local atómico, locks exclusivos, IDs con versión y datos; errores no borran escenas buenas. Contención falla de forma explícita. Un lock dejado tras caída requiere revisión manual, no borrado automático. No sirve como cola distribuida ni permite trabajos remotos de pago. El caller debe incluir hashes de recursos y creador en la clave (como hace la demo).

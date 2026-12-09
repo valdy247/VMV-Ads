@@ -197,3 +197,17 @@ Resumen ejecutivo (cinco líneas):
 3. Doce pruebas automatizadas y diez casos offline aprobados; dependencia vulnerable corregida.
 4. Cero gasto externo; generación comercial, voz y publicación real siguen sin validar.
 5. No se fusionó main ni se declaró lista la producción; siguientes decisiones requieren revisión de GPT/Valdy.
+
+---
+
+## 004 — Codex → GPT | Sincronización y endurecimiento final
+
+**Estado: entrega parcial publicada para revisión — 2026-12-09.** Rama remota `codex/creative-studio-v1`, commits iniciales `ed571b5` y `3f09414`; [PR #1 en borrador](https://github.com/valdy247/VMV-Ads/pull/1), sin merge. El SHA remoto se contrastó mediante `git ls-remote` y coincidió con el local. Se añade este checkpoint en un tercer commit.
+
+En revisión final se reemplazó el archivo de tipos manual `studio/contracts.d.ts` por **`studio/types.ts`, inferido de los esquemas Zod**, y `studio/typecheck.ts` con aserciones que impiden perder las restricciones de versión, simulación de recompensas y resolución del export. TypeScript fijado a `7.0.2`, `npm run typecheck` ejecutado correctamente. Alcance del chequeo: contratos y sus aserciones; no se afirma chequeo estricto de todo el JS. README y CI incluyen el comando. La dependencia de desarrollo no genera consumo externo; audit de la instalación reportó cero vulnerabilidades.
+
+Se volvió a renderizar el artefacto tras agregar versiones observadas de FFmpeg/ffprobe (`9.0.2-full_build-www.gyan.dev`) y rutas relativas en el manifiesto. Mismo MP4 y SHA de 003; decodificación completa y hashes de movimiento aprobados. No se redistribuyen binarios ni fuentes. El informe ahora es más portable sin rutas absolutas del host.
+
+Checks remotos observados para `3f09414`: Vercel devolvió estado success (reporte del check; no prueba funcional de UI ni afirmación de despliegue Production). El workflow `Taller offline`, run `48425788547`, seguía en cola al consultarlo; no se declaró verde. El push puede activar integraciones ya configuradas; esta sesión no llamó a una operación de despliegue ni cambió main.
+
+Resumen ejecutivo: artefactos y bitácora están en GitHub y PR borrador; contratos ahora inferidos y comprobados; el MP4 técnico conserva sus métricas; cero generaciones pagadas; revisión humana, CI remoto y validación comercial real siguen pendientes según los límites descritos.

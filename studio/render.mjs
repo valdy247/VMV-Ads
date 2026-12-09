@@ -29,8 +29,9 @@ export async function renderTimeline(t,dir,{ffmpeg='ffmpeg',ffprobe='ffprobe'}={
   validateTimeline(t);await mkdir(dir,{recursive:true});
   const manifest=[];
   const run=async(binary,args)=>{const result=await command(binary,args,{cwd:dir});manifest.push({binary,args});return result;};
+  const toolVersions={ffmpeg:(await run(ffmpeg,['-version'])).stdout.split('\n')[0].trim(),ffprobe:(await run(ffprobe,['-version'])).stdout.split('\n')[0].trim()};
   for(const s of t.scenes) {
-    const path=localAsset(dir,s.asset);const probe=JSON.parse((await run(ffprobe,['-v','error','-show_format','-show_streams','-of','json',path])).stdout);
+    localAsset(dir,s.asset);const probe=JSON.parse((await run(ffprobe,['-v','error','-show_format','-show_streams','-of','json',s.asset])).stdout);
     if(!probe.streams.some(x=>x.codec_type==='video') || Number(probe.format.duration)<s.trimStart+s.seconds-.05)throw Error('Clip demasiado corto o sin video');
   }
   const subs=subtitles(t.scenes);await writeFile(join(dir,'captions.srt'),subs.srt);await writeFile(join(dir,'captions.vtt'),subs.vtt);
@@ -62,5 +63,6 @@ export async function renderTimeline(t,dir,{ffmpeg='ffmpeg',ffprobe='ffprobe'}={
   if(frameHashes.length<2 || new Set(frameHashes).size<2)throw Error('El primer fixture no demuestra cambios de fotograma');
   const bytes=await readFile(join(dir,'demo.mp4'));
   const result={kind:'technical_demo',commercialApproved:false,label:'Demostración técnica; no video comercial generado',duration,width:video.width,height:video.height,frames:Number(video.nb_frames),audio:audio.codec_name,maxVolumeDb:maxVolume,decodedWithoutErrors:true,fixtureMotionHashes:frameHashes,sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length,costUsd:0,voice:'Sin locución; tono sintético de prueba',subtitleTiming:'por escena; no alineación de voz',probe,commands:manifest};
+  result.toolVersions=toolVersions;
   await writeFile(join(dir,'inspection.json'),JSON.stringify(result,null,2));return result;
 }

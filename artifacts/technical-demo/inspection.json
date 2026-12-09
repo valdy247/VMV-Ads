@@ -158,15 +158,15 @@
   },
   "commands": [
     {
+      "binary": "ffmpeg",
+      "args": [
+        "-version"
+      ]
+    },
+    {
       "binary": "ffprobe",
       "args": [
-        "-v",
-        "error",
-        "-show_format",
-        "-show_streams",
-        "-of",
-        "json",
-        "C:\\VMV-Ads\\artifacts\\technical-demo\\scene-1.mp4"
+        "-version"
       ]
     },
     {
@@ -178,7 +178,7 @@
         "-show_streams",
         "-of",
         "json",
-        "C:\\VMV-Ads\\artifacts\\technical-demo\\scene-2.mp4"
+        "scene-1.mp4"
       ]
     },
     {
@@ -190,7 +190,19 @@
         "-show_streams",
         "-of",
         "json",
-        "C:\\VMV-Ads\\artifacts\\technical-demo\\scene-3.mp4"
+        "scene-2.mp4"
+      ]
+    },
+    {
+      "binary": "ffprobe",
+      "args": [
+        "-v",
+        "error",
+        "-show_format",
+        "-show_streams",
+        "-of",
+        "json",
+        "scene-3.mp4"
       ]
     },
     {
@@ -319,5 +331,9 @@
         "-"
       ]
     }
-  ]
+  ],
+  "toolVersions": {
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.0.2-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers"
+  }
 }
