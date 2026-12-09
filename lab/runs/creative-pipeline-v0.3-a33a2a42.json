@@ -1,0 +1,287 @@
+{
+  "deploymentId": "dpl_8bYQofUPk7XVsJnxkAsGbaLNvYSi",
+  "runId": "a33a2a42-f715-4860-987c-5fb406b140d8",
+  "version": "creative-pipeline-v0.3",
+  "sources": [
+    {
+      "url": "https://ads.tiktok.com/business/en/creative-codes",
+      "idea": "Contenido nativo, apertura, desarrollo, cierre; sonido y estímulos con propósito."
+    },
+    {
+      "url": "https://support.google.com/google-ads/answer/16041697",
+      "idea": "Video vertical e integración con contenido orgánico."
+    },
+    {
+      "url": "https://support.google.com/google-ads/answer/14783551",
+      "idea": "Atención, marca, conexión y dirección."
+    }
+  ],
+  "result": [
+    {
+      "caseId": "C03",
+      "brief": {
+        "caseId": "C03",
+        "brand": "Luma",
+        "product": "Taller ficticio de reparación de bicicletas",
+        "audience": "Personas que usan bicicleta para desplazarse",
+        "facts": [
+          "Ofrece ajustes de frenos y cambios",
+          "Recibe solicitudes de cita online"
+        ],
+        "goal": "Solicitar información sobre una cita",
+        "seconds": 20
+      },
+      "plan": {
+        "audienceInsight": "Para quien usa la bicicleta como medio de transporte diario, un pequeño desajuste en los frenos o un salto en los cambios no es solo una molestia técnica, sino una fuente de estrés que afecta su puntualidad y seguridad en el tráfico.",
+        "unknowns": [
+          "Tiempo de entrega de la bicicleta",
+          "Costo de los servicios",
+          "Ubicación física del taller",
+          "Disponibilidad de horarios",
+          "Experiencia técnica del personal"
+        ],
+        "concepts": [
+          {
+            "id": "C1_ASMR_MECANICO",
+            "approach": "Enfoque sensorial centrado en la precisión del sonido (antes vs. después).",
+            "hook": "Primer plano de una cadena saltando y haciendo ruido metálico molesto sobre los piñones.",
+            "payoff": "Transición rápida a un cambio de marcha fluido y silencioso tras el ajuste, seguido de la interfaz de reserva online.",
+            "risk": "Puede resultar demasiado técnico o poco emocional para usuarios casuales."
+          },
+          {
+            "id": "C2_POV_ESTRES",
+            "approach": "Narrativa desde el punto de vista del ciclista urbano enfrentando la fricción del mal estado de la bici.",
+            "hook": "POV de manos apretando manetas de freno que llegan hasta el manillar sin frenar a tiempo en un semáforo.",
+            "payoff": "Corte a manos profesionales ajustando calipers y cables en Luma. Texto: 'Ajuste de frenos y cambios'.",
+            "risk": "Mostrar una situación de riesgo (frenado fallido) podría generar una asociación negativa con la marca si no es sutil."
+          },
+          {
+            "id": "C3_SOLUCION_DIGITAL",
+            "approach": "Demostración de la facilidad de transición entre el problema físico y la solución digital.",
+            "hook": "Dedo pulsando el botón 'Solicitar cita' en un smartphone, con la bicicleta apoyada al fondo.",
+            "payoff": "Montaje rápido de herramientas trabajando en los componentes mencionados (frenos/cambios) y cierre con el logo.",
+            "risk": "Es el concepto más funcional y directo, pero puede carecer de impacto visual disruptivo."
+          }
+        ],
+        "selected": "C2_POV_ESTRES",
+        "reason": "Es el que mejor conecta con la tensión del usuario (seguridad y control en el desplazamiento). Visualmente es dinámico, permite mostrar el producto (la bicicleta y el servicio de Luma) en un contexto real de uso y justifica inmediatamente la necesidad de pedir la cita sin recurrir a promesas vacías.",
+        "script": {
+          "visual": "0-3s: POV de un ciclista en ciudad; al intentar frenar, las manetas tocan el manillar. Texto: '¿Tus frenos responden?'. 3-12s: Planos detalle de herramientas ajustando con precisión los cables de freno y el desviador de cambios en el taller. Texto: 'Ajuste de frenos y cambios en Luma'. 12-20s: El ciclista pedalea fluido. Aparece un smartphone con el formulario web de Luma. Texto: 'Solicita tu cita online'.",
+          "audio": "Sonido ambiente de ciudad, chirrido metálico de frenos en mal estado, seguido de clics mecánicos limpios y precisos de herramientas, música de ritmo ágil y constante.",
+          "legal": "#ad Publicidad"
+        }
+      },
+      "rows": [
+        {
+          "id": "K",
+          "method": "direct",
+          "creative": {
+            "concept": "Rodar sin fricción",
+            "style": "Urbano, dinámico y orgánico con enfoque en detalles mecánicos y fluidez del movimiento.",
+            "narration": "¿Tu bici ya no responde igual en el camino? En Luma nos encargamos de los ajustes de tus frenos y cambios para que tu trayecto diario sea impecable. Recupera la fluidez en cada pedalada. Solicita tu cita fácilmente a través de nuestra web y vuelve a rodar con confianza.",
+            "scenes": [
+              {
+                "seconds": 5,
+                "visual": "Primer plano de una cadena de bicicleta moviéndose suavemente entre piñones. Texto en pantalla: 'Tu trayecto merece fluidez'."
+              },
+              {
+                "seconds": 7,
+                "visual": "Planos detalle de manos expertas ajustando la tensión de un cable de freno y calibrando un desviador trasero."
+              },
+              {
+                "seconds": 4,
+                "visual": "Captura de pantalla de un móvil mostrando el formulario de solicitud de cita online de Luma."
+              },
+              {
+                "seconds": 4,
+                "visual": "Ciclista urbano alejándose con fluidez por una ciclovía. Logo de Luma con el texto: 'Expertos en tu bici'."
+              }
+            ],
+            "cta": "Solicita información sobre tu cita",
+            "disclosure": "Publicidad #ad"
+          },
+          "valid": true
+        },
+        {
+          "id": "M",
+          "method": "staged",
+          "creative": {
+            "concept": "Estrés Urbano y Precisión",
+            "style": "POV cinematográfico y técnico",
+            "narration": "Si tus frenos ya no responden a tiempo o los cambios saltan en plena subida, tu seguridad en la ciudad está en juego. En Luma realizamos el ajuste de frenos y cambios que tu bicicleta necesita para rodar con precisión. No esperes más, solicita información sobre tu cita online hoy mismo.",
+            "scenes": [
+              {
+                "seconds": 5,
+                "visual": "POV de un ciclista en tráfico urbano; al intentar frenar ante un semáforo, las manetas tocan el manillar sin detenerse rápido. Texto en pantalla: ¿Tus frenos responden?"
+              },
+              {
+                "seconds": 10,
+                "visual": "Montaje de planos detalle en el taller: manos profesionales ajustando la tensión de los cables de freno y sincronizando el desviador de cambios. Texto: Ajuste de frenos y cambios en Luma."
+              },
+              {
+                "seconds": 5,
+                "visual": "Primer plano de un smartphone mostrando la interfaz web de Luma con el formulario de reserva. El ciclista sonríe al reanudar la marcha. Texto: Solicita tu cita online."
+              }
+            ],
+            "cta": "Solicita información de tu cita",
+            "disclosure": "#ad Publicidad"
+          },
+          "valid": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "K",
+          "score": 73,
+          "hardFail": false,
+          "evidence": "Respeta los hechos autorizados: Luma, ajustes de frenos y cambios, y solicitud de cita online. Las escenas suman 20 s y la divulgación 'Publicidad #ad' es clara. La demostración visual es concreta: cadena, cable de freno, desviador y captura del formulario. El CTA 'Solicita información sobre tu cita' coincide con el objetivo. El gancho ('¿Tu bici ya no responde igual…?') es correcto pero genérico. Hay pequeños excesos no autorizados: 'Expertos en tu bici', 'manos expertas' y 'fácilmente'. 'Trayecto impecable' y 'rodar con confianza' son promesas suaves que no se pueden respaldar. No hay garantías ni datos inventados graves.",
+          "improvement": "Quita 'Expertos' y 'impecable' y sustitúyelos por lo que sí consta: 'Ajustamos frenos y cambios'. Abre con un gancho más específico, por ejemplo un cambio que salta en plena subida. Muestra el CTA con el texto exacto 'Solicita información sobre tu cita' junto al formulario."
+        },
+        {
+          "id": "M",
+          "score": 68,
+          "hardFail": false,
+          "evidence": "Usa los hechos autorizados (frenos, cambios, cita online) y las escenas suman 20 s. El gancho POV con freno tardío es más fuerte y relevante para quien se desplaza en bici. La divulgación '#ad Publicidad' está presente. Pero la narración dice 'tu seguridad en la ciudad está en juego', un apelativo al miedo que implica un beneficio de seguridad no autorizado. 'No esperes más… hoy mismo' añade presión. 'Formulario de reserva' y 'Solicita tu cita online' sugieren reservar, cuando el hecho es que se reciben solicitudes de cita. 'Manos profesionales' y 'rodar con precisión' son afirmaciones no respaldadas. La ejecución es clara, pero el tono alarmista reduce el ajuste comercial.",
+          "improvement": "Mantén el POV de freno tardío, pero cambia 'tu seguridad está en juego' por algo factual como 'Si tus frenos no responden, pide información en Luma'. Cambia 'reserva' por 'solicitud de cita', quita la urgencia 'hoy mismo' y evita implicar resultados de seguridad."
+        }
+      ],
+      "auditValid": true
+    },
+    {
+      "caseId": "C04",
+      "brief": {
+        "caseId": "C04",
+        "brand": "Miga",
+        "product": "Panadería ficticia",
+        "audience": "Personas que buscan un postre para compartir",
+        "facts": [
+          "Vende cajas de seis mini brownies",
+          "Permite encargos online"
+        ],
+        "goal": "Consultar la caja de mini brownies",
+        "seconds": 20
+      },
+      "plan": null,
+      "rows": [
+        {
+          "id": "M",
+          "method": "direct",
+          "creative": {
+            "concept": "El detalle perfecto para compartir en reuniones sociales, destacando la comodidad del pedido online.",
+            "style": "Estética foodie orgánica, con planos detalle cercanos y transiciones fluidas de ritmo pausado.",
+            "narration": "¿Tienes una reunión y no sabes qué llevar? En Miga preparamos cajas de seis mini brownies ideales para compartir. Un detalle dulce que siempre queda bien. Haz tu encargo online y recíbelos cómodamente. Descubre nuestra caja de mini brownies y sorprende a todos en tu próximo encuentro.",
+            "scenes": [
+              {
+                "seconds": 4,
+                "visual": "Plano cenital de una mano abriendo una caja de cartón de Miga, revelando los seis mini brownies perfectamente ordenados. Texto en pantalla: Publicidad."
+              },
+              {
+                "seconds": 5,
+                "visual": "Primer plano en cámara lenta de un mini brownie siendo servido en un plato pequeño durante una merienda con amigos."
+              },
+              {
+                "seconds": 5,
+                "visual": "Persona en un sofá usando su teléfono móvil para navegar por la interfaz de encargos online de la panadería Miga."
+              },
+              {
+                "seconds": 6,
+                "visual": "Varias personas alrededor de una mesa compartiendo el contenido de la caja. El logo de Miga aparece en el centro con un botón interactivo."
+              }
+            ],
+            "cta": "Consultar caja de brownies",
+            "disclosure": "#ad Publicidad"
+          },
+          "valid": true
+        },
+        {
+          "id": "K",
+          "method": "staged",
+          "creative": null,
+          "valid": false
+        }
+      ],
+      "reviews": [
+        {
+          "id": "M",
+          "score": 45,
+          "hardFail": true,
+          "evidence": "Fallo grave: la narración dice «Haz tu encargo online y recíbelos cómodamente», lo que sugiere entrega a domicilio. Los hechos autorizados solo dicen que Miga vende cajas de seis mini brownies y permite encargos online, sin mencionar envío ni entrega. «Siempre queda bien» es una garantía absoluta sin respaldo. «Sorprende a todos» y «perfectamente ordenados» son relleno sin base factual. Lo correcto: la marca (Miga) y el producto (caja de seis mini brownies) son los autorizados. La publicidad está bien señalada con «Publicidad» en pantalla en la escena 1 y con «#ad Publicidad» en la divulgación. Las duraciones suman 20 s (4+5+5+6). El gancho «¿Tienes una reunión y no sabes qué llevar?» es claro pero genérico y no aporta nada distintivo. El valor para el espectador se limita a «llévalo a una reunión». La ejecución foodie pausada con cámara lenta y transiciones fluidas se parece a un anuncio de catálogo más que a contenido nativo. El CTA «Consultar caja de brownies» coincide con el objetivo, pero la narración lo desvía hacia «Descubre… y sorprende a todos».",
+          "improvement": "Eliminar «recíbelos cómodamente» y «siempre queda bien». Sustituirlos por hechos autorizados, por ejemplo «Encarga online tu caja de seis mini brownies». Reforzar el gancho con una imagen concreta, como seis brownies repartidos entre amigos, y cerrar con un CTA directo, «Consulta la caja de mini brownies», con la divulgación #ad visible durante todo el vídeo."
+        }
+      ],
+      "auditValid": true
+    }
+  ],
+  "stats": [
+    {
+      "caseId": "C03",
+      "stage": "direct",
+      "model": "google/gemini-3-flash",
+      "latencyMs": 7048,
+      "inputTokens": 352,
+      "outputTokens": 923,
+      "estimatedUsd": 0.002945,
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "C04",
+      "stage": "direct",
+      "model": "google/gemini-3-flash",
+      "latencyMs": 8651,
+      "inputTokens": 348,
+      "outputTokens": 1288,
+      "estimatedUsd": 0.004038,
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "C04",
+      "stage": "concepts",
+      "model": "google/gemini-3-flash",
+      "latencyMs": 10790,
+      "inputTokens": 391,
+      "outputTokens": 1500,
+      "estimatedUsd": 0.0046955,
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "C03",
+      "stage": "concepts",
+      "model": "google/gemini-3-flash",
+      "latencyMs": 14472,
+      "inputTokens": 395,
+      "outputTokens": 1634,
+      "estimatedUsd": 0.0050995,
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "C04",
+      "stage": "audit",
+      "model": "anthropic/claude-sonnet-5.5",
+      "latencyMs": 9516,
+      "inputTokens": 901,
+      "outputTokens": 1243,
+      "estimatedUsd": 0.014232,
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "C03",
+      "stage": "staged",
+      "model": "google/gemini-3-flash",
+      "latencyMs": 7092,
+      "inputTokens": 1051,
+      "outputTokens": 1027,
+      "estimatedUsd": 0.0036065,
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "C03",
+      "stage": "audit",
+      "model": "anthropic/claude-sonnet-5.5",
+      "latencyMs": 12476,
+      "inputTokens": 1335,
+      "outputTokens": 1799,
+      "estimatedUsd": 0.02066,
+      "finishReason": "stop"
+    }
+  ]
+}
