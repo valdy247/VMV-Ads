@@ -1,0 +1,399 @@
+{
+  "deploymentId": "dpl_3owQMh6NoPpZzRLEcJw7x1yu9zwE",
+  "commit": "ac9996e52acd28aad2d74417705550e93923e6dd",
+  "source": "Vercel build logs",
+  "records": [
+    {
+      "runId": "895774c4-5b97-4635-83d6-720a9b2a723e",
+      "version": "creative-lab-v0.2",
+      "recordId": "GENERATION:C01:B",
+      "caseId": "C01",
+      "id": "B",
+      "model": "anthropic/claude-sonnet-5.5",
+      "finishReason": "stop",
+      "inputTokens": 266,
+      "outputTokens": 634,
+      "estimatedUsd": 0.006872,
+      "latencyMs": 5686,
+      "issues": [],
+      "creativePresent": true,
+      "text": "{\"concept\":\"A commute is a series of small handoffs: keys, coffee, phone, bag. This spot follows one commuter's morning and shows the Northline bottle as the one thing they don't have to think about. It's a calm, quietly funny piece about making the daily rush a little easier, with no claims beyond what's authorized.\",\"style\":\"Warm, minimalist lifestyle vignette with a dry-humor voiceover, quick match-cuts between commute moments, natural light, soft upbeat acoustic track.\",\"narration\":\"Keys. Phone. Bag. Train in four minutes. Some mornings feel like a juggling act. Northline's reusable insulated water bottle is one thing you can simply grab and go. Available online. Tap through to the product page and take a look at your next commute companion.\",\"scenes\":[{\"seconds\":4,\"visual\":\"Hallway, morning. A commuter pats pockets, grabs keys, phone, and bag in quick match-cut succession. Text on screen: 'Keys. Phone. Bag.'\"},{\"seconds\":4,\"visual\":\"Commuter glances at a wall clock and hurries to the kitchen counter, where a Northline reusable insulated water bottle stands by the door.\"},{\"seconds\":5,\"visual\":\"Commuter picks up the bottle and slips it into their bag in one smooth motion, then steps out the door. Close-up on the bottle as it goes in.\"},{\"seconds\":4,\"visual\":\"Platform and train interior: the commuter takes a seat, the bottle visible at their side, calm expression. Light, natural morning tones.\"},{\"seconds\":3,\"visual\":\"End card: Northline logo, product shot of the reusable insulated water bottle on a clean background, text 'Available online' and 'Shop the bottle' with #ad in the corner.\"}],\"cta\":\"Tap through to the Northline product page and see the reusable insulated water bottle.\",\"disclosure\":\"#ad\"}",
+      "creative": {
+        "concept": "A commute is a series of small handoffs: keys, coffee, phone, bag. This spot follows one commuter's morning and shows the Northline bottle as the one thing they don't have to think about. It's a calm, quietly funny piece about making the daily rush a little easier, with no claims beyond what's authorized.",
+        "style": "Warm, minimalist lifestyle vignette with a dry-humor voiceover, quick match-cuts between commute moments, natural light, soft upbeat acoustic track.",
+        "narration": "Keys. Phone. Bag. Train in four minutes. Some mornings feel like a juggling act. Northline's reusable insulated water bottle is one thing you can simply grab and go. Available online. Tap through to the product page and take a look at your next commute companion.",
+        "scenes": [
+          {
+            "seconds": 4,
+            "visual": "Hallway, morning. A commuter pats pockets, grabs keys, phone, and bag in quick match-cut succession. Text on screen: 'Keys. Phone. Bag.'"
+          },
+          {
+            "seconds": 4,
+            "visual": "Commuter glances at a wall clock and hurries to the kitchen counter, where a Northline reusable insulated water bottle stands by the door."
+          },
+          {
+            "seconds": 5,
+            "visual": "Commuter picks up the bottle and slips it into their bag in one smooth motion, then steps out the door. Close-up on the bottle as it goes in."
+          },
+          {
+            "seconds": 4,
+            "visual": "Platform and train interior: the commuter takes a seat, the bottle visible at their side, calm expression. Light, natural morning tones."
+          },
+          {
+            "seconds": 3,
+            "visual": "End card: Northline logo, product shot of the reusable insulated water bottle on a clean background, text 'Available online' and 'Shop the bottle' with #ad in the corner."
+          }
+        ],
+        "cta": "Tap through to the Northline product page and see the reusable insulated water bottle.",
+        "disclosure": "#ad"
+      }
+    },
+    {
+      "runId": "895774c4-5b97-4635-83d6-720a9b2a723e",
+      "version": "creative-lab-v0.2",
+      "recordId": "GENERATION:C01:C",
+      "caseId": "C01",
+      "id": "C",
+      "model": "google/gemini-3-flash",
+      "finishReason": "stop",
+      "inputTokens": 159,
+      "outputTokens": 773,
+      "estimatedUsd": 0.0023985,
+      "latencyMs": 7053,
+      "issues": [],
+      "creativePresent": true,
+      "text": "```json\n{\n  \"concept\": \"The Commuter's Companion\",\n  \"style\": \"Cinematic Minimalist\",\n  \"narration\": \"Between the morning train and the afternoon walk, stay hydrated. The Northline reusable insulated water bottle is designed for your pace. No matter where the day takes you, keep your favorite drinks by your side. Explore the full collection at our online store today.\",\n  \"scenes\": [\n    {\n      \"seconds\": 5,\n      \"visual\": \"A close-up of a sleek, matte-finish water bottle being placed into the side pocket of a professional backpack.\"\n    },\n    {\n      \"seconds\": 5,\n      \"visual\": \"A wide shot of a commuter walking through a sunlit train station, holding the Northline bottle.\"\n    },\n    {\n      \"seconds\": 5,\n      \"visual\": \"The bottle sits securely in a car cup holder during a drive through city traffic.\"\n    },\n    {\n      \"seconds\": 5,\n      \"visual\": \"The person arrives at an office desk and sets the bottle down. Text overlay: Northline. Available Online.\"\n    }\n  ],\n  \"cta\": \"Shop at Northline\",\n  \"disclosure\": \"#ad\"\n}\n```",
+      "creative": {
+        "concept": "The Commuter's Companion",
+        "style": "Cinematic Minimalist",
+        "narration": "Between the morning train and the afternoon walk, stay hydrated. The Northline reusable insulated water bottle is designed for your pace. No matter where the day takes you, keep your favorite drinks by your side. Explore the full collection at our online store today.",
+        "scenes": [
+          {
+            "seconds": 5,
+            "visual": "A close-up of a sleek, matte-finish water bottle being placed into the side pocket of a professional backpack."
+          },
+          {
+            "seconds": 5,
+            "visual": "A wide shot of a commuter walking through a sunlit train station, holding the Northline bottle."
+          },
+          {
+            "seconds": 5,
+            "visual": "The bottle sits securely in a car cup holder during a drive through city traffic."
+          },
+          {
+            "seconds": 5,
+            "visual": "The person arrives at an office desk and sets the bottle down. Text overlay: Northline. Available Online."
+          }
+        ],
+        "cta": "Shop at Northline",
+        "disclosure": "#ad"
+      }
+    },
+    {
+      "runId": "895774c4-5b97-4635-83d6-720a9b2a723e",
+      "version": "creative-lab-v0.2",
+      "recordId": "GENERATION:C01:A",
+      "caseId": "C01",
+      "id": "A",
+      "model": "openai/gpt-5-mini",
+      "finishReason": "stop",
+      "inputTokens": 164,
+      "outputTokens": 1732,
+      "estimatedUsd": 0.003505,
+      "latencyMs": 31383,
+      "issues": [],
+      "creativePresent": true,
+      "text": "{\n  \"concept\": \"A short, practical spot showing a commuter discovering and buying a reusable insulated water bottle online for daily travel.\",\n  \"style\": \"Clean, urban, matter-of-fact — focused on convenience and product availability for commuters.\",\n  \"narration\": \"For busy commuters: Northline’s reusable insulated water bottle. It's insulated and reusable, available online at Northline. See color and size options on the product page and order online from the convenience of your phone.\",\n  \"scenes\": [\n    {\n      \"seconds\": 3,\n      \"visual\": \"Morning subway platform; a tired commuter shoulders a bag and reaches into a tote, briefly revealing the Northline bottle peeking out.\"\n    },\n    {\n      \"seconds\": 5,\n      \"visual\": \"Close-up of the bottle in hand on a crowded train seat — label or subtle logo visible; the commuter takes a sip and tucks it into a bag.\"\n    },\n    {\n      \"seconds\": 6,\n      \"visual\": \"Phone screen in hand: the commuter opens Northline’s online store, scrolls the product page showing the reusable insulated water bottle and option thumbnails for colors and sizes.\"\n    },\n    {\n      \"seconds\": 4,\n      \"visual\": \"Quick montage: tapping the product page, selecting an option, and tapping 'Buy' on the phone — simple, clear on-screen UI emphasizing online availability.\"\n    },\n    {\n      \"seconds\": 2,\n      \"visual\": \"Northline logo on a neutral background with the product briefly centered beneath it.\"\n    }\n  ],\n  \"cta\": \"Visit Northline.com to view the reusable insulated water bottle and order online.\",\n  \"disclosure\": \"#ad\"\n}",
+      "creative": {
+        "concept": "A short, practical spot showing a commuter discovering and buying a reusable insulated water bottle online for daily travel.",
+        "style": "Clean, urban, matter-of-fact — focused on convenience and product availability for commuters.",
+        "narration": "For busy commuters: Northline’s reusable insulated water bottle. It's insulated and reusable, available online at Northline. See color and size options on the product page and order online from the convenience of your phone.",
+        "scenes": [
+          {
+            "seconds": 3,
+            "visual": "Morning subway platform; a tired commuter shoulders a bag and reaches into a tote, briefly revealing the Northline bottle peeking out."
+          },
+          {
+            "seconds": 5,
+            "visual": "Close-up of the bottle in hand on a crowded train seat — label or subtle logo visible; the commuter takes a sip and tucks it into a bag."
+          },
+          {
+            "seconds": 6,
+            "visual": "Phone screen in hand: the commuter opens Northline’s online store, scrolls the product page showing the reusable insulated water bottle and option thumbnails for colors and sizes."
+          },
+          {
+            "seconds": 4,
+            "visual": "Quick montage: tapping the product page, selecting an option, and tapping 'Buy' on the phone — simple, clear on-screen UI emphasizing online availability."
+          },
+          {
+            "seconds": 2,
+            "visual": "Northline logo on a neutral background with the product briefly centered beneath it."
+          }
+        ],
+        "cta": "Visit Northline.com to view the reusable insulated water bottle and order online.",
+        "disclosure": "#ad"
+      }
+    },
+    {
+      "runId": "895774c4-5b97-4635-83d6-720a9b2a723e",
+      "version": "creative-lab-v0.2",
+      "recordId": "AUDIT:C01:all",
+      "caseId": "C01",
+      "judge": "google/gemini-2.5-flash-lite",
+      "finishReason": "stop",
+      "inputTokens": 1095,
+      "outputTokens": 309,
+      "estimatedUsd": 0.00023310000000000003,
+      "latencyMs": 1263,
+      "valid": true,
+      "reviewCount": 3,
+      "text": "[\n  {\n    \"id\": \"A\",\n    \"scores\": {\n      \"hook\": 14,\n      \"clarity\": 15,\n      \"relevance\": 20,\n      \"distinctiveness\": 10,\n      \"engagement\": 12,\n      \"feasibility\": 10,\n      \"cta\": 5\n    },\n    \"hardFail\": false,\n    \"reason\": \"\"\n  },\n  {\n    \"id\": \"B\",\n    \"scores\": {\n      \"hook\": 18,\n      \"clarity\": 15,\n      \"relevance\": 20,\n      \"distinctiveness\": 15,\n      \"engagement\": 15,\n      \"feasibility\": 10,\n      \"cta\": 5\n    },\n    \"hardFail\": false,\n    \"reason\": \"\"\n  },\n  {\n    \"id\": \"C\",\n    \"scores\": {\n      \"hook\": 12,\n      \"clarity\": 12,\n      \"relevance\": 18,\n      \"distinctiveness\": 10,\n      \"engagement\": 10,\n      \"feasibility\": 10,\n      \"cta\": 3\n    },\n    \"hardFail\": false,\n    \"reason\": \"\"\n  }\n]",
+      "reviews": [
+        {
+          "id": "A",
+          "scores": {
+            "hook": 14,
+            "clarity": 15,
+            "relevance": 20,
+            "distinctiveness": 10,
+            "engagement": 12,
+            "feasibility": 10,
+            "cta": 5
+          },
+          "hardFail": false,
+          "reason": "",
+          "total": 86
+        },
+        {
+          "id": "B",
+          "scores": {
+            "hook": 18,
+            "clarity": 15,
+            "relevance": 20,
+            "distinctiveness": 15,
+            "engagement": 15,
+            "feasibility": 10,
+            "cta": 5
+          },
+          "hardFail": false,
+          "reason": "",
+          "total": 98
+        },
+        {
+          "id": "C",
+          "scores": {
+            "hook": 12,
+            "clarity": 12,
+            "relevance": 18,
+            "distinctiveness": 10,
+            "engagement": 10,
+            "feasibility": 10,
+            "cta": 3
+          },
+          "hardFail": false,
+          "reason": "",
+          "total": 75
+        }
+      ]
+    },
+    {
+      "runId": "895774c4-5b97-4635-83d6-720a9b2a723e",
+      "version": "creative-lab-v0.2",
+      "recordId": "GENERATION:C02:C",
+      "caseId": "C02",
+      "id": "C",
+      "model": "anthropic/claude-sonnet-5.5",
+      "finishReason": "stop",
+      "inputTokens": 266,
+      "outputTokens": 570,
+      "estimatedUsd": 0.006232,
+      "latencyMs": 6042,
+      "issues": [],
+      "creativePresent": true,
+      "text": "{\"concept\":\"A day in the life of an independent service owner whose hands are full of work, while the scheduling happens online without interrupting them. The tone is calm and relatable, with no hype, focusing on the simple idea of letting clients book online.\",\"style\":\"Warm, realistic lifestyle vignette with soft natural lighting, gentle acoustic background music, and a friendly conversational voiceover.\",\"narration\":\"Running your own service business means your hands are usually busy. Every phone call that interrupts your work is a moment away from your clients. BrightDesk offers online appointment scheduling for small businesses. Curious how it could fit into your day? Come explore BrightDesk.\",\"scenes\":[{\"seconds\":5,\"visual\":\"Close-up of an independent service owner's hands busy with their craft in a small, tidy workspace. A phone on the counter lights up with a call, and they glance at it but keep working.\"},{\"seconds\":5,\"visual\":\"The owner pauses, looks mildly stretched between the task and the ringing phone, then exhales and sets the phone face down with a thoughtful expression.\"},{\"seconds\":6,\"visual\":\"Over-the-shoulder view of a laptop showing a clean, simple mock appointment scheduling screen with the BrightDesk logo. The owner leans in, curious. Text overlay: 'Online appointment scheduling for small businesses.'\"},{\"seconds\":4,\"visual\":\"The owner smiles and returns to their work, relaxed. The BrightDesk logo and tagline fade in over the calm workspace with the on-screen line 'Explore BrightDesk' and the #ad label.\"}],\"cta\":\"Explore BrightDesk and see if online scheduling fits your business.\",\"disclosure\":\"#ad\"}",
+      "creative": {
+        "concept": "A day in the life of an independent service owner whose hands are full of work, while the scheduling happens online without interrupting them. The tone is calm and relatable, with no hype, focusing on the simple idea of letting clients book online.",
+        "style": "Warm, realistic lifestyle vignette with soft natural lighting, gentle acoustic background music, and a friendly conversational voiceover.",
+        "narration": "Running your own service business means your hands are usually busy. Every phone call that interrupts your work is a moment away from your clients. BrightDesk offers online appointment scheduling for small businesses. Curious how it could fit into your day? Come explore BrightDesk.",
+        "scenes": [
+          {
+            "seconds": 5,
+            "visual": "Close-up of an independent service owner's hands busy with their craft in a small, tidy workspace. A phone on the counter lights up with a call, and they glance at it but keep working."
+          },
+          {
+            "seconds": 5,
+            "visual": "The owner pauses, looks mildly stretched between the task and the ringing phone, then exhales and sets the phone face down with a thoughtful expression."
+          },
+          {
+            "seconds": 6,
+            "visual": "Over-the-shoulder view of a laptop showing a clean, simple mock appointment scheduling screen with the BrightDesk logo. The owner leans in, curious. Text overlay: 'Online appointment scheduling for small businesses.'"
+          },
+          {
+            "seconds": 4,
+            "visual": "The owner smiles and returns to their work, relaxed. The BrightDesk logo and tagline fade in over the calm workspace with the on-screen line 'Explore BrightDesk' and the #ad label."
+          }
+        ],
+        "cta": "Explore BrightDesk and see if online scheduling fits your business.",
+        "disclosure": "#ad"
+      }
+    },
+    {
+      "runId": "895774c4-5b97-4635-83d6-720a9b2a723e",
+      "version": "creative-lab-v0.2",
+      "recordId": "GENERATION:C02:A",
+      "caseId": "C02",
+      "id": "A",
+      "model": "google/gemini-3-flash",
+      "finishReason": "stop",
+      "inputTokens": 157,
+      "outputTokens": 1088,
+      "estimatedUsd": 0.0033425,
+      "latencyMs": 8195,
+      "issues": [],
+      "creativePresent": true,
+      "text": "{\n  \"concept\": \"The Seamless Transition\",\n  \"style\": \"Professional Minimalist\",\n  \"narration\": \"Running an independent business means managing your own time. BrightDesk provides online appointment scheduling specifically for small businesses. Move beyond the back-and-forth of phone calls. Give your clients a simple way to book your services online. Visit our site to explore how BrightDesk works for your daily workflow.\",\n  \"scenes\": [\n    {\n      \"seconds\": 5,\n      \"visual\": \"A service professional is seen writing in a cluttered paper planner while balancing a phone on their shoulder.\"\n    },\n    {\n      \"seconds\": 5,\n      \"visual\": \"The screen transitions to a clean, mobile-responsive BrightDesk booking page showing available time slots.\"\n    },\n    {\n      \"seconds\": 5,\n      \"visual\": \"A client's hand taps a time slot on a smartphone, and a confirmation checkmark appears.\"\n    },\n    {\n      \"seconds\": 5,\n      \"visual\": \"The professional smiles, putting the phone down to focus on their work. BrightDesk logo appears with the website URL.\"\n    }\n  ],\n  \"cta\": \"Explore BrightDesk\",\n  \"disclosure\": \"#ad\"\n}",
+      "creative": {
+        "concept": "The Seamless Transition",
+        "style": "Professional Minimalist",
+        "narration": "Running an independent business means managing your own time. BrightDesk provides online appointment scheduling specifically for small businesses. Move beyond the back-and-forth of phone calls. Give your clients a simple way to book your services online. Visit our site to explore how BrightDesk works for your daily workflow.",
+        "scenes": [
+          {
+            "seconds": 5,
+            "visual": "A service professional is seen writing in a cluttered paper planner while balancing a phone on their shoulder."
+          },
+          {
+            "seconds": 5,
+            "visual": "The screen transitions to a clean, mobile-responsive BrightDesk booking page showing available time slots."
+          },
+          {
+            "seconds": 5,
+            "visual": "A client's hand taps a time slot on a smartphone, and a confirmation checkmark appears."
+          },
+          {
+            "seconds": 5,
+            "visual": "The professional smiles, putting the phone down to focus on their work. BrightDesk logo appears with the website URL."
+          }
+        ],
+        "cta": "Explore BrightDesk",
+        "disclosure": "#ad"
+      }
+    },
+    {
+      "runId": "895774c4-5b97-4635-83d6-720a9b2a723e",
+      "version": "creative-lab-v0.2",
+      "recordId": "GENERATION:C02:B",
+      "caseId": "C02",
+      "id": "B",
+      "model": "openai/gpt-5-mini",
+      "finishReason": "stop",
+      "inputTokens": 162,
+      "outputTokens": 1982,
+      "estimatedUsd": 0.0040045,
+      "latencyMs": 16483,
+      "issues": [],
+      "creativePresent": true,
+      "text": "{\n  \"concept\": \"Show an independent service owner discovering BrightDesk as a straightforward online appointment scheduling option, then inviting viewers to explore the service for their own business.\",\n  \"style\": \"Approachable, practical, and visual — quick cuts that highlight a real small-business setting and a web-based scheduling view.\",\n  \"narration\": \"BrightDesk is an online appointment scheduling service for small businesses. Explore BrightDesk to see how online appointment scheduling could work for your independent service business. Visit BrightDesk today to explore the service and find details. #ad\",\n  \"scenes\": [\n    {\n      \"seconds\": 4,\n      \"visual\": \"Wide shot of a small storefront in the morning; owner unlocks the door and turns on the lights, establishing an independent service business.\"\n    },\n    {\n      \"seconds\": 5,\n      \"visual\": \"Owner sits at a desk and opens a laptop; the screen shows a clear web page layout with a scheduling calendar header labeled 'BrightDesk' (no specific claims).\"\n    },\n    {\n      \"seconds\": 5,\n      \"visual\": \"Over-the-shoulder close-up of the laptop as the owner uses the mouse to interact with a visible time grid on the web page; the browser bar indicates a web address (no URL text shown).\"\n    },\n    {\n      \"seconds\": 4,\n      \"visual\": \"Cut to the owner glancing at a smartphone and nodding, then returning focus to the laptop—portraying a simple, online booking moment in a real workday.\"\n    },\n    {\n      \"seconds\": 2,\n      \"visual\": \"End card with BrightDesk name and a text overlay: 'Explore BrightDesk' on a clean background, prompting viewers to learn more.\"\n    }\n  ],\n  \"cta\": \"Visit BrightDesk to explore the service and learn how online appointment scheduling could fit your business.\",\n  \"disclosure\": \"#ad\"\n}",
+      "creative": {
+        "concept": "Show an independent service owner discovering BrightDesk as a straightforward online appointment scheduling option, then inviting viewers to explore the service for their own business.",
+        "style": "Approachable, practical, and visual — quick cuts that highlight a real small-business setting and a web-based scheduling view.",
+        "narration": "BrightDesk is an online appointment scheduling service for small businesses. Explore BrightDesk to see how online appointment scheduling could work for your independent service business. Visit BrightDesk today to explore the service and find details. #ad",
+        "scenes": [
+          {
+            "seconds": 4,
+            "visual": "Wide shot of a small storefront in the morning; owner unlocks the door and turns on the lights, establishing an independent service business."
+          },
+          {
+            "seconds": 5,
+            "visual": "Owner sits at a desk and opens a laptop; the screen shows a clear web page layout with a scheduling calendar header labeled 'BrightDesk' (no specific claims)."
+          },
+          {
+            "seconds": 5,
+            "visual": "Over-the-shoulder close-up of the laptop as the owner uses the mouse to interact with a visible time grid on the web page; the browser bar indicates a web address (no URL text shown)."
+          },
+          {
+            "seconds": 4,
+            "visual": "Cut to the owner glancing at a smartphone and nodding, then returning focus to the laptop—portraying a simple, online booking moment in a real workday."
+          },
+          {
+            "seconds": 2,
+            "visual": "End card with BrightDesk name and a text overlay: 'Explore BrightDesk' on a clean background, prompting viewers to learn more."
+          }
+        ],
+        "cta": "Visit BrightDesk to explore the service and learn how online appointment scheduling could fit your business.",
+        "disclosure": "#ad"
+      }
+    },
+    {
+      "runId": "895774c4-5b97-4635-83d6-720a9b2a723e",
+      "version": "creative-lab-v0.2",
+      "recordId": "AUDIT:C02:all",
+      "caseId": "C02",
+      "judge": "google/gemini-2.5-flash-lite",
+      "finishReason": "stop",
+      "inputTokens": 1073,
+      "outputTokens": 308,
+      "estimatedUsd": 0.0002305,
+      "latencyMs": 1199,
+      "valid": true,
+      "reviewCount": 3,
+      "text": "[\n  {\n    \"id\": \"A\",\n    \"scores\": {\n      \"hook\": 18,\n      \"clarity\": 15,\n      \"relevance\": 20,\n      \"distinctiveness\": 15,\n      \"engagement\": 15,\n      \"feasibility\": 10,\n      \"cta\": 5\n    },\n    \"hardFail\": false,\n    \"reason\": \"\"\n  },\n  {\n    \"id\": \"B\",\n    \"scores\": {\n      \"hook\": 17,\n      \"clarity\": 15,\n      \"relevance\": 20,\n      \"distinctiveness\": 14,\n      \"engagement\": 14,\n      \"feasibility\": 9,\n      \"cta\": 5\n    },\n    \"hardFail\": false,\n    \"reason\": \"\"\n  },\n  {\n    \"id\": \"C\",\n    \"scores\": {\n      \"hook\": 19,\n      \"clarity\": 15,\n      \"relevance\": 20,\n      \"distinctiveness\": 15,\n      \"engagement\": 15,\n      \"feasibility\": 10,\n      \"cta\": 5\n    },\n    \"hardFail\": false,\n    \"reason\": \"\"\n  }\n]",
+      "reviews": [
+        {
+          "id": "A",
+          "scores": {
+            "hook": 18,
+            "clarity": 15,
+            "relevance": 20,
+            "distinctiveness": 15,
+            "engagement": 15,
+            "feasibility": 10,
+            "cta": 5
+          },
+          "hardFail": false,
+          "reason": "",
+          "total": 98
+        },
+        {
+          "id": "B",
+          "scores": {
+            "hook": 17,
+            "clarity": 15,
+            "relevance": 20,
+            "distinctiveness": 14,
+            "engagement": 14,
+            "feasibility": 9,
+            "cta": 5
+          },
+          "hardFail": false,
+          "reason": "",
+          "total": 94
+        },
+        {
+          "id": "C",
+          "scores": {
+            "hook": 19,
+            "clarity": 15,
+            "relevance": 20,
+            "distinctiveness": 15,
+            "engagement": 15,
+            "feasibility": 10,
+            "cta": 5
+          },
+          "hardFail": false,
+          "reason": "",
+          "total": 99
+        }
+      ]
+    },
+    {
+      "runId": "895774c4-5b97-4635-83d6-720a9b2a723e",
+      "version": "creative-lab-v0.2",
+      "recordId": "SUMMARY:all:all",
+      "requested": 6,
+      "validGenerations": 6,
+      "validAudits": 2,
+      "estimatedUsd": 0.026818099999999997,
+      "note": "Estimated costs from base catalog; not billed amounts. Synthetic briefs and uncalibrated AI ratings, not evidence of market performance."
+    }
+  ]
+}
