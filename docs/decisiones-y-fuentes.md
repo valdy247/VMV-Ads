@@ -1,0 +1,44 @@
+# Decisiones, fuentes y límites — 2026-12-09
+
+Esta fecha corresponde a la sesión del propietario, America/New_York. Investigación documental, no prueba comercial ni dictamen legal. Las tarifas cambian: volver a cotizar antes de gastar. USD 0 de consumo externo durante esta misión; CPU local sin coste imputado. No se inspeccionó ni extrajo ninguna credencial.
+
+## Ruta elegida y alternativas
+
+| Decisión | Opciones consideradas | Elección y motivo |
+| --- | --- | --- |
+| Contratos | JSON manual frente a Zod + validación de negocio | Zod fijado a 4.6.7, lockfile; verifica formas y referencias. Las reglas semánticas siguen siendo revisión humana. |
+| Planificación | JSON libre de v0.3 frente a Output.object del SDK instalado | Salida estructurada con Plan/Script, validación local y una reparación por defecto. Sin fallback silencioso. Transporte probado por inyección, no remotamente. |
+| Video IA | Seedance frente a Runway Gen-4 Turbo | Preparador Gen-4 Turbo por contrato acotado y coste anunciado menor; no afirma superior fidelidad. Seedance sigue candidato para prueba posterior. |
+| Edición | FFmpeg local frente a render síncrono HTTP/Vercel | Worker CLI FFmpeg local; separa render de builds y de peticiones HTTP. No se contrató worker externo. |
+| Estado/medios | Journal y archivos locales frente a base de datos + object storage | Local para pruebas: escritura atómica y lock exclusivo. No apto para varios hosts. Al escalar: DB transaccional y almacenamiento con URLs firmadas, por provisionar. |
+| Subtítulos | libass frente a drawtext y archivos de texto | El binario local se cayó con libass/Fontconfig. Drawtext con fuente explícita funcionó; SRT/VTT conservan tiempos por escena. |
+| Voz | TTS remoto frente a importación de voz autorizada o tono fixture | Sin generación facturable; tono procedural solo en demo. TTS, pronunciación, mezcla con música y alineación real quedan pendientes. |
+
+## Fuentes verificadas
+
+- [AI SDK: datos estructurados](https://ai-sdk.dev/docs/ai-sdk-core/generating-structured-data): `generateText` + `Output.object`. También se leyeron docs empaquetadas con ai 7.0.183. La forma no garantiza verdad ni creatividad; los refinamientos del esquema se comprueban localmente. El transporte exige autorización y techo comprobado por intento; conserva la reserva si falla y no conoce factura. No existe CLI que lo active automáticamente. Su presupuesto es por proceso, no un contador remoto duradero.
+- [Runway API](https://docs.dev.runwayml.com/api.md): contrato implementado para `gen4_turbo`, imagen inicial HTTPS, prompt hasta 1000 unidades UTF-16, duración entera 2–10 s y resolución vertical 720:1280. No se envían imagen final, audio ni múltiples referencias. Preparación y lectura de estado con transporte inyectado; envío bloqueado. No adapter remoto probado.
+- [Ciclo asíncrono Runway](https://docs.dev.runwayml.com/ai-context.md): tareas con estados y consulta; DELETE puede cancelar o borrar. No se expone borrado automático en el adaptador. El proveedor offline tiene cancelación previa al arranque; no ofrece cancelación de un render en curso.
+- [Precios oficiales Runway](https://docs.dev.runwayml.com/guides/pricing.md): crédito anunciado USD 0.01; Gen-4 Turbo 5 créditos/s y Gen-4.5 12 créditos/s. Ejemplo de 12 s en tres planos de 4 s: USD 0.60 frente a USD 1.44, solo generación base. Con un reintento por plano: reservar hasta USD 1.20 o USD 2.88 respectivamente, antes de impuestos, imágenes, voz, almacenamiento, render y fallos. No son factura ni coste por aprobado. Seedance 2.5 anuncia 20/30/68 créditos por segundo a 480p/720p/1080p y mínimo 80 créditos: 12 s a 720p sin referencias de video serían USD 3.60 base. No se cotizó un proveedor Seedance diferente.
+- [Seedance / Volcengine](https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en): la documentación encontrada describe API y posible allowlist/acuerdos. No se confirmó acceso regional, saldo del proveedor histórico, integración ni derechos contractuales de esa cuenta. No se usan intermediarios no oficiales.
+- [Derechos comerciales Runway](https://help.runwayml.com/hc/en-us/articles/21668707517587-Can-I-use-the-content-I-made-in-Runway-for-commercial-purposes): permite uso comercial sujeto a sus condiciones. No resuelve derechos de referencias, personas, música o marcas. No se confirmó retención, entrenamiento, residencia regional, marca de agua ni términos particulares del proyecto; bloquear material privado hasta resolverlos.
+- [Salidas Runway](https://docs.dev.runwayml.com/assets/outputs/): fuente para diseñar futura descarga; todavía no se implementa fetch de URLs externas. No se presupone conservación permanente de outputs remotos.
+- [FFmpeg filtros](https://ffmpeg.org/ffmpeg-filters.html): concat, scale/pad, drawtext, volumen y limitador. Observación local: H.264/yuv420p + AAC, 1080×1920/30 fps; no hay upscale de clips del fixture, generados ya a esa resolución. La fuente tipográfica se obtiene del sistema y no se publica en Git.
+- [Vercel límites](https://vercel.com/docs/functions/limitations): los límites dependen del runtime y plan. No se confirmó configuración de despliegue existente ni se cambió producción. Se elige CLI local, evitando asumir disco duradero o render largo en HTTP.
+- [TikTok Query Videos](https://developers.tiktok.com/docs/en/tiktok-api-v2-video-query): consulta de videos del usuario autorizado con `video.list`. [Inicio Display API](https://developers.tiktok.com/docs/en/display-api-get-started): requiere producto aprobado, Login Kit y scopes. No sirve como verificación universal de cualquier URL ni de conversiones o retención. Falta implementar OAuth, normalización de URL, evidencia de permanencia y revisión antifraude.
+- [TikTok divulgación](https://support.tiktok.com/en/business-and-creator/creator-and-business-accounts/promoting-a-brand-product-or-service): usar controles de divulgación de la plataforma cuando corresponda. La etiqueta quemada `Publicidad #ad` no reemplaza esos controles. [Content Sharing Guidelines](https://developers.tiktok.com/docs/en/content-sharing-guidelines): revisar también confirmación de música y UX autorizada antes de publicar.
+- [YouTube promociones pagadas](https://support.google.com/youtube/answer/154235?hl=en-GB): abarca Shorts, exige cumplimiento de políticas y divulgación. No se implementó verificación YouTube ni se asumió acceso a analíticas privadas.
+- [Meta Insights](https://developers.facebook.com/docs/insights/references/): existen métricas por recursos; no se confirmó permiso ni campo para nuestras futuras cuentas. No se implementó integración Reels ni se prometen retención o conversiones.
+- [TikTok Creative Codes](https://ads.tiktok.com/business/en-US/creative-codes): recomendaciones de plataforma sobre estructura, sonido y formato; no evidencia independiente de ventas. Las posiciones de texto del fixture son márgenes de ingeniería provisionales, no una certificación de zonas seguras de cada plataforma.
+
+## Evidencia observacional y preguntas abiertas
+
+- Consulta no facturable Runway: autenticación confirmada y disponibilidad conocida; la lista de modelos para generación nueva devolvió cero entradas. No se deduce que haga falta otro plan ni que la cuenta histórica tenga saldo diferente. No se probaron generaciones para descubrirlo.
+- La preferencia de duración 12/18/25 depende de lectura estimada. No se midió voz real. Tres mecanismos en el corpus son fixtures de validación, no conceptos producidos por modelos ni victoria de un método creativo.
+- Los diez negativos usan defectos deliberados conocidos. Detectarlos no demuestra cobertura de afirmaciones arbitrarias. Un guion que pasa queda `human_review_required`.
+- No hay scraping ni fetch de briefs URL: solo datos autorizados explícitos. Así se evita introducir un fetch vulnerable a SSRF. Si se añade, requerirá resolver DNS/IP, bloquear redes privadas, limitar redirecciones, bytes y timeout, además de aislar instrucciones de datos.
+- No hay rewards, pagos, marketplace ni verificación automática. Los esquemas de publicación/recompensa son contratos de futuro, no ejecución de P4.
+
+## Siguiente experimento propuesto, sin ejecutar
+
+Primero revisar manualmente el taller y los guiones. Después, con referencias propias autorizadas y acceso confirmado, comparar una escena de 4 s de Gen-4 Turbo con una alternativa de mayor fidelidad, usando idéntica acción y criterios humanos: forma, color, etiqueta, continuidad, defectos temporales y utilidad narrativa. Propuesta inicial para Gen-4 Turbo: tres escenas × 4 s y máximo un reintento por escena, techo base USD 1.20; añadir una cotización específica de todos los servicios e impuestos antes de solicitar aprobación. Ningún gasto de ese experimento está autorizado por esta entrega.

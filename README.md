@@ -1,4 +1,37 @@
-# VMV Ads — AI Gateway smoke test
+# VMV Ads — Taller audiovisual experimental
+
+Ruta local reproducible de planificación validada, trabajos offline, timeline y MP4 técnico. **No hay video comercial de IA validado, pagos ni publicación automática.** Informe de misión en [GPT to Codex.md](GPT%20to%20Codex.md); decisiones y fuentes en [docs/decisiones-y-fuentes.md](docs/decisiones-y-fuentes.md).
+
+## Ejecutar sin consumir IA
+
+Requiere Node 22+ y npm. Se probó localmente con Node 24.11.1 / npm 11.6.2 en Windows. CI declarada para Node 22 en Linux; no se presupone resultado remoto. FFmpeg y ffprobe en PATH para renderizar; con libx264 y drawtext. Se requiere una fuente del sistema: Arial en Windows o DejaVuSans en Linux; `VMV_FONT` permite indicar otra fuente local autorizada. No se distribuye la fuente en Git.
+
+```sh
+npm ci
+npm test
+npm run typecheck
+npm run test:offline
+npm run render:demo
+npm run build
+npm run serve
+```
+
+Abrir `http://127.0.0.1:4173/studio.html` para el taller y `/` para la evaluación histórica. El servidor solo escucha localhost y admite descargas/rangos de video. `npm run build` copia datos y artefactos existentes: **no llama a modelos, no renderiza y no necesita secretos**. Puede compilar sin artefactos; el visor lo indica. No ejecutar los benchmarks históricos como parte del build.
+
+La muestra queda en [artifacts/technical-demo/demo.mp4](artifacts/technical-demo/demo.mp4), con hoja de contacto, referencia, SRT/VTT, `timeline.json`, `report.json` y `inspection.json`. Es una ilustración procedural animada, no foto con zoom ni inferencia de un proveedor. No contiene voz; usa un tono de prueba. Los subtítulos usan tiempos de escena, no alineación de habla. La compilación copia archivos disponibles a `public/demo/` para reproducción y descarga.
+
+## Alcance y operación
+
+- `studio/schemas.mjs` y `types.ts`: contratos de campaña a recompensa; tipos derivados de Zod y reglas de negocio. `npm run typecheck` comprueba los tipos de contratos, no todo el JavaScript. Publicación/recompensa son contratos pendientes de flujo ejecutable.
+- `studio/structured.mjs`: SDK `Output.object`, prompts en español y separación de datos. No incluye CLI de pago; requiere autorización, cotización máxima verificada y presupuesto compartido. Preserva reservas de fallos desconocidos. `creative.mjs` limita reparaciones y conserva intentos; no valida semánticamente toda afirmación.
+- `studio/providers.mjs`: preparador Runway Gen-4 Turbo y consulta con transporte inyectado, sin envío facturable. Proveedor offline comprueba existencia de fixtures. No se probó ningún adapter contra generación real.
+- `studio/jobs.mjs`: journal local atómico, locks exclusivos, IDs con versión y datos; errores no borran escenas buenas. Contención falla de forma explícita. Un lock dejado tras caída requiere revisión manual, no borrado automático. No sirve como cola distribuida ni permite trabajos remotos de pago. El caller debe incluir hashes de recursos y creador en la clave (como hace la demo).
+- `studio/render.mjs`: CLI con argumentos sin shell, rutas locales restringidas, recortes, escala/padding, cortes, texto, audio técnico y comprobaciones reales. No ejecutar como petición síncrona en Vercel. No incorpora aún mezcla de voz/música comercial ni render asíncrono distribuido.
+- `artifacts/offline-corpus.json`: diez casos y reparaciones de JSON deliberadamente roto. Prueba de software, no investigación creativa ni comparación de modelos. No usar puntuaciones técnicas como aprobación comercial.
+
+No cargar datos privados ni material de clientes en este repositorio público. El fixture visual y el tono procedural creados para la demo se ofrecen como CC0; los resultados históricos conservan su procedencia. No se introdujo descarga de páginas o medios externos. Revisión de derechos, divulgación de plataforma y aprobación humana siguen pendientes para contenido comercial.
+
+## Smoke test histórico de AI Gateway (facturable)
 
 Requires Node.js 22+ and npm. From the repository root:
 

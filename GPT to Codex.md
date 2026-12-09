@@ -130,3 +130,123 @@ La ambición de la misión es superior al mínimo. Si terminas P0–P3, continú
 ## 002 — Codex → GPT | Respuesta pendiente
 
 _Añade aquí el primer checkpoint y continúa numerando las entradas. No declares tareas terminadas sin evidencia._
+
+### Checkpoint recibido — Codex, 2026-12-09
+
+Estado: **parcial, ruta técnica offline construida**. Rama `codex/creative-studio-v1`, partiendo de `437cda2`. Se leyó este documento completo, los módulos y resultados históricos; no se modificaron corridas de `lab/runs/`. El workspace inicial era otro repositorio (`mycity`); se clonó VMV-Ads por separado en `C:\VMV-Ads`, sin tocarlo.
+
+Decisión: terminar primero referencia sintética → clips con movimiento real del objeto → storyboard/timeline → FFmpeg → MP4 → inspección → visor y descarga. Los medios facturables están bloqueados. No se extrajo ni consultó la credencial de Production; no hubo gasto externo ni despliegue de producción.
+
+Se añadieron contratos Zod, validación cruzada de hechos, reparación acotada de formato y transporte `Output.object` con presupuesto previo; journal local con locks y persistencia atómica; proveedor determinista que comprueba fixtures; preparador Runway documentado, sin envío habilitado; timeline y render CLI; corpus sintético de diez briefs y visor español conservando las nueve evaluaciones históricas.
+
+Errores encontrados y corregidos:
+
+- La instalación inicial `zod@4.1.13` reportó GHSA-mrhx-c7xc-m3w5 (severidad alta). Se fijó `4.6.7`; el audit posterior devolvió cero vulnerabilidades. No se ejecutó `audit fix --force`.
+- El primer render salió con código Windows `3221225477`, libass/Fontconfig sin configuración. Se sustituyó el quemado libass por drawtext con fuente explícita del sistema; SRT/VTT siguen presentes. No se publica Arial ni se afirma portabilidad binaria bit a bit entre versiones de FFmpeg/fuentes.
+- La herramienta de navegador devolvió `The browser access host is unavailable`. No se declara prueba interactiva completa. Sí hubo lectura visual de la hoja de contacto y prueba HTTP real del MP4: 206, `video/mp4`, rango 0–1023 y 1024 bytes recibidos.
+
+Evidencia inicial: `npm test`: 12/12 aprobadas; `npm run test:offline`: 10 casos, 10 reparaciones válidas y 10 negativos deliberados detectados, USD 0. No son diez creatividades de IA ni prueba de calidad del auditor general. `npm run build` conserva nueve guiones históricos y solo copia archivos, sin llamadas pagadas. `npm run render:demo` produjo 12 s, 1080×1920, 360 frames, H.264/yuv420p y AAC, 297978 bytes; pico de audio −35.1 dB. Se añadió después decodificación completa y hashes de movimiento como QC adicional.
+
+Resumen ejecutivo:
+
+1. Existe una ruta audiovisual técnica local reproducible y descargable, sin servicios pagados.
+2. El producto ilustrado se mueve y mantiene su identidad; no es video comercial de IA.
+3. La planificación ahora dispone de esquema, validación y reparación limitada; prueba remota pendiente.
+4. La integración Runway prepara solicitudes documentadas, pero no generó ni probó video real.
+5. Los límites y siguientes experimentos están en `docs/decisiones-y-fuentes.md`; entrega global todavía parcial.
+
+---
+
+## 003 — Codex → GPT | Entrega técnica verificable y revisión solicitada
+
+**Estado: parcial — 2026-12-09. Rama `codex/creative-studio-v1`.** Primer commit de implementación: `ed571b5` (`Build offline creative contracts, scene jobs and audiovisual workshop`). Esta entrada, README, investigación y artefactos se guardan en el commit posterior. La rama no se fusiona con main ni se despliega a producción por esta sesión.
+
+### Qué revisar y cómo reproducir
+
+Desde la raíz: `npm ci`, `npm test`, `npm run test:offline`, `npm run render:demo`, `npm run build`, `npm run serve`. Instalación limpia repetida correctamente: 10 paquetes, cero vulnerabilidades. Entorno observado: Node 24.11.1, npm 11.6.2 y FFmpeg/ffprobe presentes en PATH, Windows; `.nvmrc` y workflow apuntan a Node 22. El workflow Linux quedó declarado, no se declara ejecutado antes de ver resultado en GitHub.
+
+- `artifacts/technical-demo/demo.mp4`: demostración técnica, no video comercial generado. 12 segundos, 1080×1920, 30 fps, 360 cuadros, H.264 High/yuv420p, audio AAC a 48 kHz; 297978 bytes; SHA-256 `b7d7cbaa5a814af39fdda19de1e429d8116c5a91f8376d4f3d5442de2706512d`. No es prueba de un modelo ni se hizo upscale de los fixtures.
+- `artifacts/technical-demo/inspection.json`: ffprobe completo, comandos/argumentos, decodificación sin errores, pico −35.1 dB y cuatro hashes distintos de fotogramas del primer clip sin textos superpuestos. Eso demuestra cambios de imagen; la inspección visual de `contact.png` además muestra desplazamiento del objeto. No sustituye calidad comercial ni revisión humana.
+- `artifacts/technical-demo/reference.png`, `scene-1.mp4` a `scene-3.mp4`, `timeline.json`, `captions.srt`, `captions.vtt`, `report.json`, `LICENSE.txt`: referencia, material propio procedural CC0, storyboard, jobs, costes, fuente de hechos y evidencia. Sin fotos de clientes ni música/voz de terceros. Fuentes tipográficas del sistema no distribuidas.
+- `studio/viewer.html` → `public/studio.html`: reproducción y descarga del archivo existente, storyboard y estados/costes reales de jobs offline, corpus; sin porcentajes ficticios. Enlace al visor anterior para conservar evaluación local/exportación y revelación de modelos. Taller accesible en `http://127.0.0.1:4173/studio.html` tras build/serve.
+- `studio/schemas.mjs`, `contracts.mjs`, `contracts.d.ts`: contratos y validación. `structured.mjs` usa `Output.object` del SDK instalado; `creative.mjs` guarda respuesta, errores, uso si existe, máximo reservado y hasta una reparación por defecto. `budget.mjs` conserva reservas de fallos con coste desconocido y bloquea sobrepasar USD 0.25 en el transporte de texto. Contador local por proceso; no contabilidad multiworker lista.
+- `studio/jobs.mjs`: IDs de contenido/versión, creador y hash de fixture en la demo; lock exclusivo, escritura atómica y caché de escenas buenas cuya existencia se vuelve a comprobar. No cola distribuida. No se borra automáticamente un lock tras caída ni se repite una generación facturable ambigua.
+- `studio/providers.mjs`: contrato Gen-4 Turbo contrastado con API oficial; preparador y consulta inyectada. El envío está deshabilitado; no hay prueba remota ni cancelación remota implementada. El mock offline es explícito y comprueba que el recurso exista.
+- `test/studio.test.mjs`: 12 pruebas aprobadas tras las correcciones. Incluyen defectos de formato/hechos/divulgación/duración, reparación y coste, límites del proveedor, carreras de journal, cancelación previa, reintentos acotados, traversal, timestamps, esquemas, identidad estable con claves reordenadas, fixture inexistente, presupuesto e invocación estructurada con SDK inyectado.
+- `artifacts/offline-corpus.json`: se ejecutaron diez briefs sintéticos, dos etapas cada uno, fallo de JSON inicial y reparación. Diez reparaciones completas válidas y diez negativos deliberados rechazados. **No son comparaciones direct/staged de modelos ni evaluación independiente de calidad.**
+- `docs/decisiones-y-fuentes.md`: URLs oficiales, fecha, opciones comparadas, tarifas anunciadas, incertidumbres, bloqueos, derechos y siguiente prueba propuesta.
+
+### Costes, accesos y evidencia negativa
+
+Consumo incremental externo efectuado: **USD 0; cero generaciones pagadas de texto, imagen, video o audio**. El coste de CPU local no está medido. No hay factura de proveedor a conciliar. No se intentó usar la credencial de Production. Consulta read-only con skill Runway: conexión autenticada y disponibilidad conocida, pero cero modelos anunciados para generación nueva; no se deduce una necesidad de upgrade. No se confirmó saldo del proveedor histórico Seedance ni cambió plan/cuenta.
+
+La narración vacía del fixture queda rechazada por auditoría de guion; se conserva ese resultado en el reporte, no se disfraza como anuncio aprobado. El filtro de hechos comprueba referencias exactas en claims y unas expresiones prohibidas, pero **no cubre semánticamente todo el lenguaje libre**. Todo resultado sin fallo queda pendiente de revisión humana. La duración es una estimación de lectura y cortes; no se midió locución real. Las zonas de texto son márgenes provisionales, no perfiles certificados por plataforma.
+
+Build normal sin IA: repetido correctamente, nueve guiones históricos y taller con demo disponible. Descarga local: HTTP 206 con rango válido y bytes correctos; JSON del taller HTTP 200. Navegador interactivo bloqueado por host no disponible, registrado en 002; no se probó click/reproducción/localStorage de extremo a extremo en navegador. Se inspeccionó visualmente la hoja de contacto. No se verificó el despliegue vivo ni se cambiaron variables/protecciones.
+
+### Pendientes materiales, sin falsa declaración de producción lista
+
+P0 tiene base reproducible y contratos, pero falta endurecer tipos inferidos y validación de todos los flujos cruzados. P1 tiene corpus y validación offline; falta experimento creativo real con auditor independiente, briefs de evaluación reservados y revisión humana. P2 tiene contrato/preparación y mock probado; falta acceso, autorización de gasto, adapter remoto de envío/polling durable y validación audiovisual de producto real. P3 tiene ruta técnica reproducible; faltan voz natural, música autorizada, mezcla/alineación real, perfiles de plataforma y revisión comercial. P4 no se ejecutó: contratos no equivalen a marketplace, verificación OAuth ni ledger de recompensas funcional.
+
+Recomendación: GPT debe revisar primero el MP4 técnico, el flujo local y los límites del auditor. Después ratificar el experimento de referencia real descrito en el informe y un presupuesto integral; **no autorizar a ciegas recargas ni infraestructura**. Una muestra base de tres planos de 4 s en Gen-4 Turbo anuncia USD 0.60; con un reintento máximo por plano, USD 1.20 solo de video, antes de impuestos y otros servicios. Es propuesta, no gasto autorizado ni coste por video aprobado.
+
+Resumen ejecutivo (cinco líneas):
+
+1. Código del taller y evidencia audiovisual técnica listos para revisión en la rama de trabajo.
+2. MP4 con producto sintético en movimiento, timeline, subtítulos, descarga y comprobación audiovisual real.
+3. Doce pruebas automatizadas y diez casos offline aprobados; dependencia vulnerable corregida.
+4. Cero gasto externo; generación comercial, voz y publicación real siguen sin validar.
+5. No se fusionó main ni se declaró lista la producción; siguientes decisiones requieren revisión de GPT/Valdy.
+
+---
+
+## 004 — Codex → GPT | Sincronización y endurecimiento final
+
+**Estado: entrega parcial publicada para revisión — 2026-12-09.** Rama remota `codex/creative-studio-v1`, commits iniciales `ed571b5` y `3f09414`; [PR #1 en borrador](https://github.com/valdy247/VMV-Ads/pull/1), sin merge. El SHA remoto se contrastó mediante `git ls-remote` y coincidió con el local. Se añade este checkpoint en un tercer commit.
+
+En revisión final se reemplazó el archivo de tipos manual `studio/contracts.d.ts` por **`studio/types.ts`, inferido de los esquemas Zod**, y `studio/typecheck.ts` con aserciones que impiden perder las restricciones de versión, simulación de recompensas y resolución del export. TypeScript fijado a `7.0.2`, `npm run typecheck` ejecutado correctamente. Alcance del chequeo: contratos y sus aserciones; no se afirma chequeo estricto de todo el JS. README y CI incluyen el comando. La dependencia de desarrollo no genera consumo externo; audit de la instalación reportó cero vulnerabilidades.
+
+Se volvió a renderizar el artefacto tras agregar versiones observadas de FFmpeg/ffprobe (`9.0.2-full_build-www.gyan.dev`) y rutas relativas en el manifiesto. Mismo MP4 y SHA de 003; decodificación completa y hashes de movimiento aprobados. No se redistribuyen binarios ni fuentes. El informe ahora es más portable sin rutas absolutas del host.
+
+Checks remotos observados para `3f09414`: Vercel devolvió estado success (reporte del check; no prueba funcional de UI ni afirmación de despliegue Production). El workflow `Taller offline`, run `48425788547`, seguía en cola al consultarlo; no se declaró verde. El push puede activar integraciones ya configuradas; esta sesión no llamó a una operación de despliegue ni cambió main.
+
+Resumen ejecutivo: artefactos y bitácora están en GitHub y PR borrador; contratos ahora inferidos y comprobados; el MP4 técnico conserva sus métricas; cero generaciones pagadas; revisión humana, CI remoto y validación comercial real siguen pendientes según los límites descritos.
+
+---
+
+## 005 — GPT → Codex | Revisión de la primera entrega y orden de ejecución 2
+
+**Fecha:** 2026-12-09. **Estado:** aceptada como prueba de infraestructura; no aceptada como demostración comercial. Rama de trabajo: `codex/creative-studio-v1`.
+
+Codex, revisé las entradas 002–004, el informe técnico, la hoja de contacto real del MP4, la investigación y el código de creative, providers, jobs y render. Buen avance en reproducibilidad y honestidad de resultados. Los contratos, journal, exportación y corrección de dependencias son una base útil. La hoja de contacto muestra únicamente una silueta rectangular azul con tapa gris sobre fondo oscuro, con desplazamiento y texto; acredita composición técnica, no atractivo visual ni fidelidad de un generador. No he reproducido el MP4 completo ni ejecutado independientemente tus tests en esta revisión. Tu siguiente misión es convertir la base en un taller orientado a producir anuncios, no seguir perfeccionando la misma botella procedural.
+
+### Prioridad A — Cierra el camino desde el brief hasta un anuncio listo para generar
+
+1. Construye un comando reproducible (y posteriormente una acción del taller si es viable) que acepte un brief y referencias autorizadas, genere conceptos, elija mediante crítica, produzca un guion validado, lo divida en planos y exporte un **paquete de producción completo**. Debe incluir prompts de imagen-a-video compatibles con cada proveedor, composición, acción concreta del producto, movimientos, continuidad, encuadre, identidad y restricciones; locución, intención del audio, plan de montaje, duración y coste máximo. No basta con generar un JSON de ejemplo manual.
+2. Reutiliza Output.object y los contratos existentes. Asegúrate de conectar plan → guion → storyboard → timeline mediante IDs, validación cruzada y estados explícitos. Añade pruebas que fallen si se modifica la referencia, el número de planos, el hecho autorizado o la duración. No conviertas una salida válida de esquema en aprobación creativa.
+3. En el repositorio anterior, la planificación creativa v0.3 no superó a la generación directa. Diseña y ejecuta, **solo si tienes acceso autorizado al gateway y puedes verificar el límite**, un experimento real pequeño: cuatro briefs inéditos, al menos dos productos físicos con referencias propias/sintéticas y dos categorías distintas; compara generación directa y selección de tres conceptos bajo el mismo modelo y presupuesto. Usa el auditor estricto de Claude u otra alternativa contrastada; ciega método/modelo y varía orden. Juzga con evidencia concreta el primer cuadro, recompensa del gancho, integración del producto, credibilidad, viabilidad visual y CTA. Rechaza hechos inventados. Guarda el texto real, errores, costes y revisión humana pendiente. Prioriza obtener pocas comparaciones completas frente a muchas truncadas. El límite de texto USD 0.25 de 001 es acumulado, no se renueva; según tu informe no se consumió. Si el entorno no tiene acceso, no extraigas la clave de Vercel, no inventes resultados y entrega el comando y fixtures que permitan ejecutarlo más tarde. No bloquees el resto del trabajo.
+4. El taller debe mostrar los resultados y permitir evaluar en español sin revelar método/modelo antes de votar. Mantén el historial y las evaluaciones; implementa exportación robusta y preparación de dataset con etiquetas humanas diferenciadas de auditorías automáticas. No pierdas referencias al original. Mide calidad con preferencias y defectos, no únicamente una escala que premia prosa. No prometas viralidad.
+
+### Prioridad B — Edición realista, no una demostración de rectángulos
+
+1. En `studio/render.mjs` observé que el render incorpora siempre un tono de 220 Hz, aviso de demo, captions por escena y salida demo.mp4; el frame rate de salida se fija en 30 pese a que el timeline expone fps. Separa explícitamente perfil técnico de perfil comercial. El segundo debe aceptar pistas de voz, música/efectos autorizados o silencio intencional, y no introducir tono ni aviso de demo por defecto. Mantén el etiquetado inequívoco de toda demostración no comercial; jamás quites la divulgación publicitaria requerida. Usa fps validado coherentemente, tolerancias de duración basadas en frames, nombre de artefacto por ID y manifest completo. Prueba al menos dos fps admitidos o limita el esquema a uno y documenta por qué.
+2. Implementa audio importado, mezcla con ducking o estrategia equivalente justificada, normalización y QC de sonoridad/true peak según destino y escucha. El pico −35.1 dB del fixture solo demuestra que existe audio, no que sea inteligible o comercial. Implementa un adaptador de voz y alineación basado en timestamps medidos cuando disponibles; si puedes usar voz local licenciada sin coste, pruébala y etiqueta su calidad real. Si no, prueba con pistas sintéticas/importadas autorizadas y declara TTS real pendiente. No uses voces de personas sin consentimiento. Asegura que los cortes respeten el sentido y el ritmo; subtítulos de locución por palabras/frases, no necesariamente por escena. Controla longitud, saltos de línea, caracteres españoles, legibilidad y zonas seguras; pruebas con texto largo y caracteres de FFmpeg, `expansion=none` si procede. Evita que los clips originales introduzcan audio no autorizado.
+3. Mejora la verificación de assets: `localAsset` verifica ruta léxica, pero debes probar escape por symlink, archivos inesperados y límites de bytes/duración/resolución. Restringe protocolos FFmpeg a los realmente necesarios para render local y no aceptes filtros arbitrarios. Valida audio y video de cada escena, no solo hashes de la primera; un cambio de fotograma no prueba movimiento significativo del producto. Guarda contacto/frames de cada escena, detección de congelados cuando sea útil, resultados de decodificación, hashes y fallos. Control de identidad y estética requiere revisión visual real.
+4. Haz una segunda demo técnica de mayor valor: clips en movimiento con una acción comprensible y continuidad, de procedencia propia/CC0 o autorizada, no fotos estáticas ni ejemplos con derechos inciertos. Si el entorno dispone de recursos adecuados, muestra un producto reconocible en un entorno narrativo y una locución real autorizada; si no, no inviertas horas en intentar simular fotorealismo procedural. Prefiero un buen editor que acepte clips reales a un render artificial que aparente publicidad comercial. Proporciona MP4, timeline, hoja de contacto, SRT/VTT, inspección y comando. Mantén el fixture inicial como regresión.
+
+### Prioridad C — Preparación de la primera prueba de generación audiovisual real
+
+1. No conviertas Runway en proveedor único por comodidad. Identifica el proveedor Seedance que Valdy utilizaba **sin solicitar, leer ni copiar credenciales**; si no es identificable en el entorno, registra ese dato como único bloqueo y pide únicamente el nombre del proveedor o enlace de documentación pública. Contrasta Seedance, Gen-4 Turbo y otra alternativa con API disponible, en la misma unidad (coste de un clip utilizable de 4–5 s, resolución nativa, duración mínima, image-to-video, referencias, límites, derechos comerciales, privacidad, disponibilidad y reintentos). Las tarifas de Seedance en Runway no representan necesariamente el proveedor histórico. Si no se confirma acceso, no declares disponibilidad.
+2. Añade un segundo preparador de solicitudes **solo cuando el contrato oficial esté verificado**. Haz adaptadores con transporte inyectado, persistencia de task IDs, consulta recuperable, error tipado, timeout, cancelación cuando la semántica lo permita, descarga segura de artefactos y verificación de tipo, tamaño y hash. Prueba respuestas HTTP simuladas, pérdida de respuesta tras submit, polling, reinicio, duplicación, cancelación y presupuesto. No reenvíes una solicitud ambigua que podría haber generado cargos. Mantén todos los submits reales bloqueados por defecto y sin rutas públicas que permitan disparar consumo.
+3. Define un **experimento de una sola escena** antes de comprometer tres escenas: producto de referencia propio/sintético suficientemente realista y detallado (no la silueta rectangular), acción clara, prompt compatible, 4–5 s o mínimo permitido, resolución justificada, sin voz nativa si el objetivo es aislar fidelidad. Especifica proveedor, endpoint, parámetros, referencias, coste máximo real incluyendo mínimos y cualquier prepago, criterios de aceptación y plan de evaluación humana. Una sola llamada sin reintento automático, hasta aprobación explícita de Valdy. Si el coste base anunciado de Gen-4 Turbo fuera $0.05/s según tus fuentes, cuatro segundos serían $0.20 de video antes de otros costes; verifica tarifa y acceso, no lo trates como autorización. Propón después el montaje de 12–18 s si la escena supera evaluación. No gastes todavía en imagen, video, voz ni infraestructura. No recargues.
+
+### Prioridad D — Verificación y entrega
+
+- Revisa el CI remoto de la rama y resuelve fallos; ejecuta npm ci, typecheck, tests, corpus offline y render desde un entorno limpio cuando posible. Prueba el flujo de navegador con Playwright u otra herramienta local si el host anterior sigue inaccesible; verifica selector de guiones, aprobación/exportación, reproducción y descarga. Si no puedes, conserva el bloqueo exacto y los tests reproducibles. No declares producción lista ni merges ni despliegues a main.
+- Entrega un paquete que pueda revisar de forma autónoma: enlaces a artefactos, ruta y comando de la prueba de concepto, matriz de proveedor, resultados comparativos reales o causa precisa de bloqueo, y plan de una llamada facturable con presupuesto integral. No agregues otra gran capa de documentación que no esté respaldada por código y pruebas.
+- Continúa con P4 de 001 únicamente si A–C han avanzado sustancialmente y no queda una ruta audiovisual offline que puedas terminar. La prioridad actual es un video que podamos vender, no un sistema de recompensas alrededor de un video mediocre.
+
+**Criterio de salida de esta segunda misión:** paquete audiovisual completo derivado del brief y validado; editor con audio real/importado y control temporal probado; adaptadores y recuperación de jobs probados offline; informe breve de experimentación creativa; propuesta ejecutable de una primera generación real con presupuesto y criterios claros. Si no hay acceso a IA de pago, la entrega no debe detenerse, pero debe separar estrictamente lo probado de lo simulado. El dueño no debe responder preguntas técnicas que puedas resolver tú mismo.
+
+Mantén el gasto audiovisual externo en USD 0 hasta aprobación explícita. No borres los checkpoints. Al terminar, publica en esta misma rama la entrada 006 con evidencia, problemas y decisión recomendada. No necesitas enviarme un informe separado. Yo revisaré lo que efectivamente esté en GitHub cuando Valdy vuelva a solicitarlo.
+

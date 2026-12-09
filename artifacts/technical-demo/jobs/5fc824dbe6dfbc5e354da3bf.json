@@ -1,0 +1,25 @@
+{
+  "id": "5fc824dbe6dfbc5e354da3bf",
+  "version": "studio-v1",
+  "scene": {
+    "id": "shot-1",
+    "asset": "scene-1.mp4",
+    "trimStart": 0,
+    "seconds": 4,
+    "caption": "Una botella, tres movimientos.",
+    "action": "La botella entra en cuadro de izquierda a derecha",
+    "fixture": "scene-1.mp4",
+    "referenceId": "bottle-reference-v1",
+    "creatorId": "technical-demo"
+  },
+  "status": "SUCCEEDED",
+  "attempts": [
+    {
+      "index": 0,
+      "status": "SUCCEEDED",
+      "costUsd": 0
+    }
+  ],
+  "costUsd": 0,
+  "artifact": "scene-1.mp4"
+}

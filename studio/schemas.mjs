@@ -1,0 +1,23 @@
+import { z } from 'zod';
+const text=z.string().trim().min(1).max(10000),id=text.max(120),money=z.number().finite().nonnegative();
+const entity={id,version:z.literal('studio-v1')};
+export const Evidence=z.strictObject({id,text,source:text});
+export const Brief=z.object({...entity,product:text,language:text,facts:z.array(Evidence).min(1).max(100),unknowns:z.array(text).max(100),seconds:z.number().positive().max(180)});
+export const Reference=z.object({...entity,path:text,rights:text,geometry:text,colors:z.array(text).min(1),mandatory:z.array(text),forbidden:z.array(text)});
+export const Campaign=z.strictObject({...entity,briefId:id,maximumUsd:money,targetUsd:money}).refine(x=>x.targetUsd<=x.maximumUsd,'Objetivo mayor que presupuesto');
+export const Concept=z.strictObject({id,approach:text,hook:text,payoff:text,risk:text});
+export const Plan=z.strictObject({audienceInsight:text,unknowns:z.array(text),concepts:z.array(Concept).length(3),selected:id,reason:text}).refine(x=>new Set(x.concepts.map(c=>c.id)).size===3 && x.concepts.some(c=>c.id===x.selected),'Selección o IDs inválidos');
+export const Script=z.object({concept:text,style:text,narration:text,cta:text,disclosure:text,scenes:z.array(z.strictObject({seconds:z.number().finite().positive(),visual:text})).min(1).max(30),claims:z.array(z.strictObject({text,factId:id})).max(100)});
+export const Shot=z.object({id,seconds:z.number().positive(),action:text,camera:text,lighting:text,referenceId:id,continuityIn:text,continuityOut:text,audio:text,purpose:text,negatives:z.array(text)});
+export const Storyboard=z.object({...entity,shots:z.array(Shot).min(1).max(30)});
+export const Asset=z.object({...entity,path:text,sha256:z.string().regex(/^[a-f0-9]{64}$/),rights:text,kind:z.enum(['technical_demo','ai_generated'])});
+export const Attempt=z.object({index:z.number().int().nonnegative(),status:z.enum(['SUCCEEDED','FAILED','invalid','valid']),costUsd:money,error:text.optional()});
+export const Job=z.object({...entity,status:z.enum(['PENDING','RUNNING','SUCCEEDED','FAILED','CANCELLED']),attempts:z.array(Attempt).max(3),costUsd:money,artifact:text.optional()}).refine(x=>x.status!=='SUCCEEDED'||!!x.artifact,'Falta artefacto');
+export const Timeline=z.object({...entity,width:z.literal(1080),height:z.literal(1920),fps:z.literal(30),scenes:z.array(z.object({id,asset:text,trimStart:z.number().nonnegative(),seconds:z.number().positive(),caption:text.max(80)})).min(1).max(30)}).refine(x=>new Set(x.scenes.map(s=>s.id)).size===x.scenes.length,'Escenas duplicadas');
+export const Review=z.object({...entity,status:z.enum(['rejected','human_review_required','approved']),reviewer:text,evidence:text,artifactId:id});
+export const Cost=z.strictObject({...entity,reservedUsd:money,estimatedUsd:money,billedUsd:money.nullable(),attemptId:id});
+export const Artifact=Asset.extend({timelineId:id,commercialApproved:z.boolean()});
+export const Publication=z.strictObject({...entity,artifactId:id,url:z.url(),status:z.enum(['submitted','manual_review','verified','rejected']),ownerAuthorized:z.boolean()});
+export const Reward=z.strictObject({...entity,publicationId:id,simulated:z.literal(true),status:z.enum(['reserved','eligible','approved','reversed','expired']),amount:money});
+export const schemas={Evidence,Brief,Reference,Campaign,Concept,Plan,Script,Shot,Storyboard,Asset,Attempt,Job,Timeline,Review,Cost,Artifact,Publication,Reward};
+export function parseEntity(kind,value) {if(!schemas[kind])throw Error('Esquema desconocido');return schemas[kind].parse(value);}

@@ -1,0 +1,10 @@
+CC0 1.0 Universal — fixtures técnicos VMV
+
+Las ilustraciones procedurales, clips de botella sintética y tono de prueba
+creados en studio/demo.mjs para este directorio se dedican al dominio público
+mediante CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+
+Sin marcas, fotos de clientes, actores ni música de terceros.
+La tipografía proviene del sistema del operador; el archivo de fuente no se
+redistribuye. Las licencias de FFmpeg y sus componentes son independientes.
+La demostración no acredita fidelidad de un modelo de generación de video IA.

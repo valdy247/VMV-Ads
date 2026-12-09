@@ -1,0 +1,725 @@
+{
+  "id": "4c3061a0bd6aa5e6f48eb93e",
+  "version": "studio-v1",
+  "brief": {
+    "id": "demo-bottle",
+    "product": "Botella azul sintética sin marca",
+    "source": "Fixture propio VMV, CC0; no comerciante real",
+    "facts": [
+      {
+        "id": "demo-bottle-f1",
+        "text": "Botella azul de demostración",
+        "source": "Fixture propio VMV, CC0; no comerciante real"
+      },
+      {
+        "id": "demo-bottle-f2",
+        "text": "Sin marca comercial",
+        "source": "Fixture propio VMV, CC0; no comerciante real"
+      }
+    ],
+    "seconds": 12,
+    "version": "studio-v1",
+    "language": "es",
+    "unknowns": [
+      "Precio",
+      "Disponibilidad",
+      "Resultados comerciales"
+    ]
+  },
+  "identity": {
+    "id": "bottle-reference-v1",
+    "version": "studio-v1",
+    "rights": "CC0, creación procedural propia",
+    "geometry": "Cuerpo rectangular azul y tapa gris, sin etiqueta",
+    "colors": [
+      "#1677bb",
+      "#b5bcc4"
+    ],
+    "mandatory": [
+      "Color azul",
+      "Tapa gris",
+      "Proporciones constantes"
+    ],
+    "forbidden": [
+      "Marcas",
+      "Texto comercial",
+      "Cambios de forma"
+    ],
+    "path": "reference.png"
+  },
+  "storyboard": {
+    "id": "storyboard-v1",
+    "version": "studio-v1",
+    "shots": [
+      {
+        "id": "shot-1",
+        "asset": "scene-1.mp4",
+        "trimStart": 0,
+        "seconds": 4,
+        "caption": "Una botella, tres movimientos.",
+        "action": "La botella entra en cuadro de izquierda a derecha",
+        "referenceId": "bottle-reference-v1",
+        "camera": "Fija; el objeto se mueve, no la foto",
+        "lighting": "Ilustración plana de prueba",
+        "continuityIn": "Entrada lateral",
+        "continuityOut": "Corte directo",
+        "audio": "Tono de prueba, sin voz ni música comercial",
+        "purpose": "Presentación",
+        "negatives": [
+          "Marcas",
+          "Texto comercial",
+          "Cambios de forma"
+        ]
+      },
+      {
+        "id": "shot-2",
+        "asset": "scene-2.mp4",
+        "trimStart": 0,
+        "seconds": 4,
+        "caption": "La identidad sigue en escena.",
+        "action": "La botella sube y baja suavemente",
+        "referenceId": "bottle-reference-v1",
+        "camera": "Fija; el objeto se mueve, no la foto",
+        "lighting": "Ilustración plana de prueba",
+        "continuityIn": "Misma identidad en otro movimiento",
+        "continuityOut": "Corte directo",
+        "audio": "Tono de prueba, sin voz ni música comercial",
+        "purpose": "Persistencia de identidad",
+        "negatives": [
+          "Marcas",
+          "Texto comercial",
+          "Cambios de forma"
+        ]
+      },
+      {
+        "id": "shot-3",
+        "asset": "scene-3.mp4",
+        "trimStart": 0,
+        "seconds": 4,
+        "caption": "Consulta el producto.",
+        "action": "La botella regresa al centro",
+        "referenceId": "bottle-reference-v1",
+        "camera": "Fija; el objeto se mueve, no la foto",
+        "lighting": "Ilustración plana de prueba",
+        "continuityIn": "Misma identidad en otro movimiento",
+        "continuityOut": "Corte directo",
+        "audio": "Tono de prueba, sin voz ni música comercial",
+        "purpose": "Cierre",
+        "negatives": [
+          "Marcas",
+          "Texto comercial",
+          "Cambios de forma"
+        ]
+      }
+    ]
+  },
+  "timeline": {
+    "id": "demo-timeline-v1",
+    "version": "studio-v1",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "scenes": [
+      {
+        "id": "shot-1",
+        "asset": "scene-1.mp4",
+        "trimStart": 0,
+        "seconds": 4,
+        "caption": "Una botella, tres movimientos.",
+        "action": "La botella entra en cuadro de izquierda a derecha"
+      },
+      {
+        "id": "shot-2",
+        "asset": "scene-2.mp4",
+        "trimStart": 0,
+        "seconds": 4,
+        "caption": "La identidad sigue en escena.",
+        "action": "La botella sube y baja suavemente"
+      },
+      {
+        "id": "shot-3",
+        "asset": "scene-3.mp4",
+        "trimStart": 0,
+        "seconds": 4,
+        "caption": "Consulta el producto.",
+        "action": "La botella regresa al centro"
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "id": "14f426e34df905e840f3b50e",
+      "version": "studio-v1",
+      "scene": {
+        "id": "shot-1",
+        "asset": "scene-1.mp4",
+        "trimStart": 0,
+        "seconds": 4,
+        "caption": "Una botella, tres movimientos.",
+        "action": "La botella entra en cuadro de izquierda a derecha",
+        "fixture": "scene-1.mp4",
+        "fixtureSha256": "e48a9df27c3d25122a9b0f42fd4f4df41ef8e63d4be2003c3e91dc88e1b24c39",
+        "referenceId": "bottle-reference-v1",
+        "creatorId": "technical-demo"
+      },
+      "status": "SUCCEEDED",
+      "attempts": [
+        {
+          "index": 0,
+          "status": "SUCCEEDED",
+          "costUsd": 0
+        }
+      ],
+      "costUsd": 0,
+      "artifact": "scene-1.mp4",
+      "cacheHit": true
+    },
+    {
+      "id": "090f766cb1384f183a8c60dc",
+      "version": "studio-v1",
+      "scene": {
+        "id": "shot-2",
+        "asset": "scene-2.mp4",
+        "trimStart": 0,
+        "seconds": 4,
+        "caption": "La identidad sigue en escena.",
+        "action": "La botella sube y baja suavemente",
+        "fixture": "scene-2.mp4",
+        "fixtureSha256": "b8cb71265f657f5b180ab4d1621039f322e66ebfdd2c7913e67d19accd5b7880",
+        "referenceId": "bottle-reference-v1",
+        "creatorId": "technical-demo"
+      },
+      "status": "SUCCEEDED",
+      "attempts": [
+        {
+          "index": 0,
+          "status": "SUCCEEDED",
+          "costUsd": 0
+        }
+      ],
+      "costUsd": 0,
+      "artifact": "scene-2.mp4",
+      "cacheHit": true
+    },
+    {
+      "id": "a4e376cebe32b175c7664f5c",
+      "version": "studio-v1",
+      "scene": {
+        "id": "shot-3",
+        "asset": "scene-3.mp4",
+        "trimStart": 0,
+        "seconds": 4,
+        "caption": "Consulta el producto.",
+        "action": "La botella regresa al centro",
+        "fixture": "scene-3.mp4",
+        "fixtureSha256": "c7ad2207e8b0795ff7331e323249c8a86ccf4857a929ce681cfd17ff12826135",
+        "referenceId": "bottle-reference-v1",
+        "creatorId": "technical-demo"
+      },
+      "status": "SUCCEEDED",
+      "attempts": [
+        {
+          "index": 0,
+          "status": "SUCCEEDED",
+          "costUsd": 0
+        }
+      ],
+      "costUsd": 0,
+      "artifact": "scene-3.mp4",
+      "cacheHit": true
+    }
+  ],
+  "script": {
+    "concept": "Persistencia del objeto en movimiento",
+    "style": "Demostración técnica",
+    "narration": "",
+    "cta": "Consulta el producto",
+    "disclosure": "Publicidad #ad",
+    "scenes": [
+      {
+        "seconds": 4,
+        "visual": "La botella entra en cuadro de izquierda a derecha"
+      },
+      {
+        "seconds": 4,
+        "visual": "La botella sube y baja suavemente"
+      },
+      {
+        "seconds": 4,
+        "visual": "La botella regresa al centro"
+      }
+    ],
+    "claims": [
+      {
+        "text": "Botella azul de demostración",
+        "factId": "demo-bottle-f1"
+      },
+      {
+        "text": "Sin marca comercial",
+        "factId": "demo-bottle-f2"
+      }
+    ]
+  },
+  "audit": {
+    "status": "rejected",
+    "issues": [
+      {
+        "hardFail": true,
+        "evidence": "narration: Too small: expected string to have >=1 characters",
+        "improvement": "Corregir el campo indicado antes de revisión humana"
+      }
+    ],
+    "semanticCoverage": "limitada; exige auditoría humana de todo el texto y video"
+  },
+  "durationCandidates": [
+    {
+      "seconds": 12,
+      "minimum": 11.833333333333334,
+      "method": "estimación; no medición de voz"
+    },
+    {
+      "seconds": 18,
+      "minimum": 11.833333333333334,
+      "method": "estimación; no medición de voz"
+    },
+    {
+      "seconds": 25,
+      "minimum": 11.833333333333334,
+      "method": "estimación; no medición de voz"
+    }
+  ],
+  "inspection": {
+    "kind": "technical_demo",
+    "commercialApproved": false,
+    "label": "Demostración técnica; no video comercial generado",
+    "duration": 12,
+    "width": 1080,
+    "height": 1920,
+    "frames": 360,
+    "audio": "aac",
+    "maxVolumeDb": -35.1,
+    "decodedWithoutErrors": true,
+    "fixtureMotionHashes": [
+      "273d6d9b493ca7593d3f55bc40d005e9",
+      "21f9c2bfab5f9f5fdd097a1914ac3e19",
+      "9035ed34be943531e1b04260950a49c4",
+      "5d57673c75dbc1dc816c7da83159b734"
+    ],
+    "sha256": "b7d7cbaa5a814af39fdda19de1e429d8116c5a91f8376d4f3d5442de2706512d",
+    "bytes": 297978,
+    "costUsd": 0,
+    "voice": "Sin locución; tono sintético de prueba",
+    "subtitleTiming": "por escena; no alineación de voz",
+    "probe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+          "profile": "High",
+          "codec_type": "video",
+          "codec_tag_string": "avc1",
+          "codec_tag": "0x31637661",
+          "mime_codec_string": "avc1.640028",
+          "width": 1080,
+          "height": 1920,
+          "coded_width": 1080,
+          "coded_height": 1920,
+          "has_b_frames": 2,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "9:16",
+          "pix_fmt": "yuv420p",
+          "level": 40,
+          "chroma_location": "left",
+          "field_order": "progressive",
+          "is_avc": "true",
+          "nal_length_size": "4",
+          "id": "0x1",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "time_base": "1/15360",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 184320,
+          "duration": "12.000000",
+          "bit_rate": "61647",
+          "bits_per_raw_sample": "8",
+          "nb_frames": "360",
+          "extradata_size": 48,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "VideoHandler",
+            "encoder": "Lavc63.1.102 libx264"
+          }
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_long_name": "AAC (Advanced Audio Coding)",
+          "profile": "LC",
+          "codec_type": "audio",
+          "codec_tag_string": "mp4a",
+          "codec_tag": "0x6134706d",
+          "mime_codec_string": "mp4a.40.2",
+          "sample_fmt": "fltp",
+          "sample_rate": "48000",
+          "channels": 1,
+          "channel_layout": "mono",
+          "bits_per_sample": 0,
+          "initial_padding": 1024,
+          "id": "0x2",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/48000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 576000,
+          "duration": "12.000000",
+          "bit_rate": "127012",
+          "nb_frames": "564",
+          "extradata_size": 5,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "SoundHandler"
+          }
+        }
+      ],
+      "format": {
+        "filename": "demo.mp4",
+        "nb_streams": 2,
+        "nb_programs": 0,
+        "nb_stream_groups": 0,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "format_long_name": "QuickTime / MOV",
+        "start_time": "0.000000",
+        "duration": "12.000000",
+        "size": "297978",
+        "bit_rate": "198652",
+        "probe_score": 100,
+        "tags": {
+          "major_brand": "isom",
+          "minor_version": "512",
+          "compatible_brands": "isomiso2avc1mp41",
+          "encoder": "Lavf63.1.102"
+        }
+      }
+    },
+    "commands": [
+      {
+        "binary": "ffmpeg",
+        "args": [
+          "-version"
+        ]
+      },
+      {
+        "binary": "ffprobe",
+        "args": [
+          "-version"
+        ]
+      },
+      {
+        "binary": "ffprobe",
+        "args": [
+          "-v",
+          "error",
+          "-show_format",
+          "-show_streams",
+          "-of",
+          "json",
+          "scene-1.mp4"
+        ]
+      },
+      {
+        "binary": "ffprobe",
+        "args": [
+          "-v",
+          "error",
+          "-show_format",
+          "-show_streams",
+          "-of",
+          "json",
+          "scene-2.mp4"
+        ]
+      },
+      {
+        "binary": "ffprobe",
+        "args": [
+          "-v",
+          "error",
+          "-show_format",
+          "-show_streams",
+          "-of",
+          "json",
+          "scene-3.mp4"
+        ]
+      },
+      {
+        "binary": "ffmpeg",
+        "args": [
+          "-hide_banner",
+          "-y",
+          "-ss",
+          "0",
+          "-t",
+          "4",
+          "-i",
+          "scene-1.mp4",
+          "-ss",
+          "0",
+          "-t",
+          "4",
+          "-i",
+          "scene-2.mp4",
+          "-ss",
+          "0",
+          "-t",
+          "4",
+          "-i",
+          "scene-3.mp4",
+          "-f",
+          "lavfi",
+          "-i",
+          "sine=frequency=220:sample_rate=48000",
+          "-filter_complex",
+          "[0:v]scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30,setsar=1,setpts=PTS-STARTPTS[v0];[1:v]scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30,setsar=1,setpts=PTS-STARTPTS[v1];[2:v]scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30,setsar=1,setpts=PTS-STARTPTS[v2];[v0][v1][v2]concat=n=3:v=1:a=0,drawtext=fontfile=font.ttf:textfile=caption-0.txt:fontcolor=white:fontsize=44:x=80:y=1450:box=1:boxcolor=black@0.7:enable='gte(t,0)*lt(t,4)',drawtext=fontfile=font.ttf:textfile=caption-1.txt:fontcolor=white:fontsize=44:x=80:y=1450:box=1:boxcolor=black@0.7:enable='gte(t,4)*lt(t,8)',drawtext=fontfile=font.ttf:textfile=caption-2.txt:fontcolor=white:fontsize=44:x=80:y=1450:box=1:boxcolor=black@0.7:enable='gte(t,8)*lt(t,12)',drawtext=fontfile=font.ttf:textfile=notice.txt:fontcolor=white:fontsize=30:x=80:y=180:box=1:boxcolor=black@0.7[v]",
+          "-map",
+          "[v]",
+          "-map",
+          "3:a",
+          "-af",
+          "volume=0.1,alimiter=limit=0.8",
+          "-t",
+          "12",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "fast",
+          "-crf",
+          "23",
+          "-pix_fmt",
+          "yuv420p",
+          "-r",
+          "30",
+          "-c:a",
+          "aac",
+          "-ar",
+          "48000",
+          "-b:a",
+          "128k",
+          "-movflags",
+          "+faststart",
+          "demo.mp4"
+        ]
+      },
+      {
+        "binary": "ffprobe",
+        "args": [
+          "-v",
+          "error",
+          "-show_format",
+          "-show_streams",
+          "-of",
+          "json",
+          "demo.mp4"
+        ]
+      },
+      {
+        "binary": "ffmpeg",
+        "args": [
+          "-hide_banner",
+          "-y",
+          "-i",
+          "demo.mp4",
+          "-vf",
+          "fps=1/2,scale=270:480,tile=3x2",
+          "-frames:v",
+          "1",
+          "contact.png"
+        ]
+      },
+      {
+        "binary": "ffmpeg",
+        "args": [
+          "-hide_banner",
+          "-i",
+          "demo.mp4",
+          "-vn",
+          "-af",
+          "volumedetect",
+          "-f",
+          "null",
+          "-"
+        ]
+      },
+      {
+        "binary": "ffmpeg",
+        "args": [
+          "-v",
+          "error",
+          "-xerror",
+          "-i",
+          "demo.mp4",
+          "-f",
+          "null",
+          "-"
+        ]
+      },
+      {
+        "binary": "ffmpeg",
+        "args": [
+          "-v",
+          "error",
+          "-i",
+          "scene-1.mp4",
+          "-vf",
+          "fps=1",
+          "-an",
+          "-f",
+          "framemd5",
+          "-"
+        ]
+      }
+    ],
+    "toolVersions": {
+      "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+      "ffprobe": "ffprobe version 9.0.2-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers"
+    }
+  },
+  "fixtureCommands": [
+    {
+      "binary": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-y",
+        "-f",
+        "lavfi",
+        "-i",
+        "color=c=0x18243a:s=1080x1920:r=30:d=4",
+        "-f",
+        "lavfi",
+        "-i",
+        "color=c=0x1677bb:s=220x460:r=30:d=4",
+        "-filter_complex",
+        "[1:v]drawbox=x=55:y=0:w=110:h=45:color=0xb5bcc4:t=fill[b];[0:v][b]overlay=x='180+400*t/4':y='700':shortest=1[v]",
+        "-map",
+        "[v]",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "fast",
+        "-crf",
+        "23",
+        "-pix_fmt",
+        "yuv420p",
+        "scene-1.mp4"
+      ]
+    },
+    {
+      "binary": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-y",
+        "-f",
+        "lavfi",
+        "-i",
+        "color=c=0x18243a:s=1080x1920:r=30:d=4",
+        "-f",
+        "lavfi",
+        "-i",
+        "color=c=0x1677bb:s=220x460:r=30:d=4",
+        "-filter_complex",
+        "[1:v]drawbox=x=55:y=0:w=110:h=45:color=0xb5bcc4:t=fill[b];[0:v][b]overlay=x='380':y='700+80*sin(t*2)':shortest=1[v]",
+        "-map",
+        "[v]",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "fast",
+        "-crf",
+        "23",
+        "-pix_fmt",
+        "yuv420p",
+        "scene-2.mp4"
+      ]
+    },
+    {
+      "binary": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-y",
+        "-f",
+        "lavfi",
+        "-i",
+        "color=c=0x18243a:s=1080x1920:r=30:d=4",
+        "-f",
+        "lavfi",
+        "-i",
+        "color=c=0x1677bb:s=220x460:r=30:d=4",
+        "-filter_complex",
+        "[1:v]drawbox=x=55:y=0:w=110:h=45:color=0xb5bcc4:t=fill[b];[0:v][b]overlay=x='580-200*t/4':y='700':shortest=1[v]",
+        "-map",
+        "[v]",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "fast",
+        "-crf",
+        "23",
+        "-pix_fmt",
+        "yuv420p",
+        "scene-3.mp4"
+      ]
+    }
+  ],
+  "status": "technical_demo",
+  "cost": {
+    "estimatedUsd": 0,
+    "billedUsd": 0,
+    "paidCalls": 0
+  }
+}
