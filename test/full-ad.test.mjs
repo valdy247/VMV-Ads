@@ -7,5 +7,20 @@ const plan={title:'Pausa',motivation:'Ritual cotidiano',hook:'El escritorio se l
 test('el SDK dispone de voz, imagen, texto y video',()=>assert.ok(adSdkReady()));
 test('tres escenas ordenadas comparten identidad y continuidad',()=>{assert.equal(validateAdPlan(plan).shots.length,3);const p=scenePlan(plan,1);assert.equal(p.identity,plan.identity);assert.match(p.framePrompt,/Continuidad visual/);assert.equal(p.motionPrompt,plan.shots[1].motionPrompt);assert.throws(()=>scenePlan(plan,3));});
 test('rechaza escenas duplicadas, desordenadas y locuciones demasiado largas',()=>{const p=structuredClone(plan);p.shots[1].role='gancho';assert.throws(()=>validateAdPlan(p));const q=structuredClone(plan);q.shots[1].framePrompt=q.shots[0].framePrompt;assert.throws(()=>validateAdPlan(q));const z=structuredClone(plan);z.shots[0].narration='uno dos tres cuatro cinco seis siete ocho nueve diez once';assert.throws(()=>validateAdPlan(z));});
-test('auditor rechazado detiene voz e imágenes',async()=>{let n=0;const t={text:async()=>({output:n++===0?plan:{approved:false,reason:'Gancho genérico'}}),speech:async()=>{throw Error('No debe generar voz')}};const r=await planAd(input,{t});assert.equal(r.status,'plan_rejected');assert.equal(n,2);});
+test('auditor rechazado detiene voz e imágenes',async()=>{let n=0;const t={text:async()=>({output:n++%2===0?plan:{approved:false,reason:'Gancho genérico'}}),speech:async()=>{throw Error('No debe generar voz')}};const r=await planAd(input,{t});assert.equal(r.status,'plan_rejected');assert.equal(n,4);assert.equal(r.history.length,2);});
 test('guion aprobado genera tres audios sin reintentos',async()=>{let n=0;const speech=[];const t={text:async()=>({output:n++===0?plan:{approved:true,reason:'Recompensa concreta'}}),speech:async o=>{speech.push(o);return {audio:{uint8Array:new Uint8Array(150)}}}};const r=await planAd(input,{t});assert.equal(r.status,'planned');assert.equal(r.audio.length,3);assert.equal(speech.length,3);assert.ok(speech.every(o=>o.maxRetries===0));assert.ok(AD_PRICE.estimatedTotal<1);});
+
+test('rechazo creativo produce una revisión real y nueva auditoría antes de voz',async()=>{
+ const revised=structuredClone(plan);revised.title='Ritual de escritorio';revised.hook='Una taza junto al cuaderno abierto';
+ const calls=[],speech=[];const responses=[plan,{approved:false,reason:'Inventa una comparación de rendimiento'},revised,{approved:true,reason:'Gancho concreto sin promesas'}];
+ const t={text:async o=>{calls.push(o);return {output:responses[calls.length-1]}},speech:async o=>{speech.push(o);return {audio:{uint8Array:new Uint8Array(150)}}}};
+ const r=await planAd(input,{t});
+ assert.equal(r.status,'planned');assert.equal(r.plan.title,revised.title);assert.equal(r.history.length,2);
+ assert.equal(calls.length,4);assert.equal(speech.length,3);assert.ok(calls.every(o=>o.maxRetries===0));
+ assert.match(calls[2].messages[0].content[0].text,/Inventa una comparación/);
+ assert.match(calls[2].system,/ignora sugerencias/);assert.match(calls[3].system,/Nunca pidas inventar lag/);
+});
+test('fallo del proveedor no dispara revisión automática',async()=>{
+ let n=0;const t={text:async()=>{n++;throw Error('Proveedor no disponible')},speech:async()=>{throw Error('No debe generar voz')}};
+ await assert.rejects(planAd(input,{t}));assert.equal(n,1);
+});
