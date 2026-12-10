@@ -1,6 +1,7 @@
 import {planAd,produceAdShot,adSdkReady,AD_PRICE,validateAdPlan} from '../studio/full-ad.mjs';
 import {validateInput} from '../studio/live-production.mjs';
 const active=new Set();
+function readOptionalImage(value){if(value==null)return null;if(typeof value!=='string'||value.length>1_900_000||!/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(value))throw Error('Imagen recuperada inválida');const mediaType=value.startsWith('data:image/jpeg')?'image/jpeg':'image/png';const uint8Array=new Uint8Array(Buffer.from(value.split(',')[1],'base64'));validateInput({reference:uint8Array,product:'Referencia recuperada',facts:'',authorized:true});return {uint8Array,mediaType};}
 export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store');
  const host=process.env.VERCEL_URL;
@@ -10,11 +11,11 @@ export default async function handler(req,res){
  const b=req.body;
  if(!b||typeof b.reference!=='string'||b.reference.length>2_670_000||!/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(b.reference)||b.authorized!==true||typeof b.runId!=='string'||!/^[0-9a-f-]{36}$/.test(b.runId)||!['plan','shot'].includes(b.action))return res.status(400).json({error:'Solicitud inválida'});
  const input={reference:new Uint8Array(Buffer.from(b.reference.split(',')[1],'base64')),product:b.product,facts:b.facts,authorized:true};
- try{validateInput(input);if(b.action==='shot'){validateAdPlan(b.plan);if(!Number.isInteger(b.index)||b.index<0||b.index>2)throw Error();}}catch{return res.status(400).json({error:'Datos de producción inválidos'});}
+ let recoveredFirst=null,preparedFrame=null;try{validateInput(input);if(b.reference.length+(b.recoveredFirst?.length??0)+(b.preparedFrame?.length??0)>3_800_000)throw Error('Solicitud demasiado grande');recoveredFirst=readOptionalImage(b.recoveredFirst);preparedFrame=readOptionalImage(b.preparedFrame);if(b.action==='shot'){validateAdPlan(b.plan);if(!Number.isInteger(b.index)||b.index<0||b.index>2)throw Error();}}catch{return res.status(400).json({error:'Datos de producción inválidos'});}
  if(active.has(b.runId)||active.size>=1)return res.status(409).json({error:'Hay una solicitud en curso. No repitas automáticamente.'});
  active.add(b.runId);
  try{
-  if(b.action==='plan'){const result=await planAd(input);return res.status(200).json(result);}
+  if(b.action==='plan'){const result=await planAd(input,{recoveredFirst});return res.status(200).json(result);}
   res.statusCode=200;res.setHeader('Content-Type','application/x-ndjson; charset=utf-8');res.setHeader('X-Content-Type-Options','nosniff');res.flushHeaders?.();
   const send=async event=>{
    if(res.destroyed)return;
@@ -30,7 +31,7 @@ export default async function handler(req,res){
     res.write(JSON.stringify({type:'frame_end'})+'\n');
    }else res.write(JSON.stringify(event)+'\n');
   };
-  await produceAdShot(input,b.plan,b.index,{emit:send});res.end();
+  await produceAdShot(input,b.plan,b.index,{emit:send,preparedFrame});res.end();
  }catch(e){if(!res.headersSent)res.status(502).json({error:'Falló la planificación o locución. Consulta el consumo antes de repetir.'});else res.end(JSON.stringify({type:'error',message:'Solicitud interrumpida; revisa el consumo antes de repetir.'})+'\n');}
  finally{active.delete(b.runId);}
 }
