@@ -1,0 +1,271 @@
+{
+  "deploymentId": "dpl_5f3riuVKYN7uU1Hriod47KyNcgTN",
+  "runId": "028da21c-64b0-406d-9207-c27c885f5fd7",
+  "version": "tournament-v0.1",
+  "brief": {
+    "id": "sofa-001",
+    "brand": "Nuvora Casa",
+    "brandStatus": "Nombre inventado para una prueba, no afiliación real",
+    "product": "Sofá modular de aspecto negro/gris carbón, tapizado visualmente acanalado, con chaise longue a la derecha al mirarlo de frente, cojines de respaldo y brazos bajos.",
+    "source": "Descripción visual de una captura aportada por el propietario. Imagen no distribuida.",
+    "facts": [
+      "Sofá modular (descripción visible del listado)",
+      "Aspecto negro o gris carbón",
+      "Textura visual acanalada",
+      "Chaise longue a la derecha vista frontal",
+      "Cojines de respaldo y brazos bajos"
+    ],
+    "unknowns": [
+      "Dimensiones",
+      "Composición exacta del tejido",
+      "Comodidad",
+      "Resistencia",
+      "Precio actual",
+      "Entrega",
+      "Stock",
+      "Garantías"
+    ],
+    "goal": "Generar interés por explorar el sofá en una ficha ficticia",
+    "audience": "Personas que buscan ideas para transformar su sala",
+    "duration": 15,
+    "language": "es"
+  },
+  "candidates": [
+    {
+      "id": "C1",
+      "title": "El Encastre Humano",
+      "mechanism": "Sorpresa y Composición",
+      "hook": "Un usuario se deja caer hacia atrás al vacío donde falta el módulo de la chaise longue; el módulo aparece justo a tiempo para recibirlo.",
+      "payoff": "La integración perfecta de la pieza modular en el espacio, revelando su escala completa.",
+      "narration": "Tu espacio no se adapta al sofá. El sofá se adapta a ti. Configuración modular para salas que evolucionan.",
+      "scenes": [
+        {
+          "seconds": 5,
+          "visual": "Plano medio: Un usuario de espaldas al sofá (falta la pieza derecha) inicia una caída controlada hacia atrás con los brazos extendidos.",
+          "continuity": "El movimiento de caída debe ser fluido; el fondo está fijo.",
+          "audio": "Silencio de tensión que se rompe con un 'click' seco."
+        },
+        {
+          "seconds": 5,
+          "visual": "Plano lateral: Mientras el cuerpo baja, el módulo chaise longue de color carbón se desliza rápidamente desde la derecha encajando con el resto.",
+          "continuity": "El usuario aterriza sobre el cojín justo cuando este se detiene.",
+          "audio": "Efecto de deslizamiento suave seguido de un impacto sordo y cómodo."
+        },
+        {
+          "seconds": 5,
+          "visual": "Plano cenital o picado: El usuario totalmente relajado sobre la chaise longue extendida, resaltando la textura acanalada bajo la luz.",
+          "continuity": "Mantiene la posición de relax absoluta tras el impacto.",
+          "audio": "Música deep house minimalista ascendente."
+        }
+      ],
+      "cta": "Explora el diseño modular",
+      "disclosure": "Publicidad #ad",
+      "risk": "Sincronización física del aterrizaje con el movimiento del módulo.",
+      "model": "google/gemini-3-flash"
+    },
+    {
+      "id": "C3",
+      "title": "Ritmo Acanalado",
+      "mechanism": "Contraste y Demostración",
+      "hook": "Una pelota de color vibrante (naranja o neón) rebota rítmicamente sobre las hendiduras acanaladas del tejido gris oscuro.",
+      "payoff": "El contraste visual resalta la profundidad del relieve y la firmeza de los brazos bajos.",
+      "narration": "Diseño que puedes sentir. Textura acanalada en gris carbón para una sala con carácter.",
+      "scenes": [
+        {
+          "seconds": 5,
+          "visual": "Primer plano macro: Una mano suelta una pelota pequeña que rebota sobre el asiento acanalado, marcando el ritmo de las líneas verticales.",
+          "continuity": "La pelota se desplaza de izquierda a derecha siguiendo la línea del sofá.",
+          "audio": "Sonido rítmico percusivo que coincide con los botes en las estrías."
+        },
+        {
+          "seconds": 5,
+          "visual": "Plano medio: La pelota rueda por el brazo bajo del sofá y cae sobre la chaise longue a la derecha.",
+          "continuity": "Seguimos la trayectoria del objeto para revelar las dimensiones de los brazos.",
+          "audio": "Sonido de rodamiento sobre tela densa."
+        },
+        {
+          "seconds": 5,
+          "visual": "Plano general: Una persona atrapa la pelota mientras descansa en el sofá, mostrando la pieza completa en el ambiente.",
+          "continuity": "El usuario está sentado, cerrando la acción iniciada por la mano del primer plano.",
+          "audio": "Finalización de la pista musical con un tono ambiental elegante."
+        }
+      ],
+      "cta": "Ver detalles del tapizado",
+      "disclosure": "Publicidad #ad",
+      "risk": "Lograr que el rebote de la pelota se vea natural sobre una superficie acolchada.",
+      "model": "google/gemini-3-flash"
+    },
+    {
+      "id": "C5",
+      "title": "Perspectiva de Nivel",
+      "mechanism": "Historia visual por contraste",
+      "hook": "Cámara a ras de suelo que muestra el sofá como una arquitectura baja que no bloquea la vista del resto de la estancia.",
+      "payoff": "Demostración de cómo el diseño de respaldo bajo amplifica visualmente el tamaño de la sala.",
+      "narration": "Líneas bajas que amplían tu horizonte. La estructura que tu sala necesitaba para respirar.",
+      "scenes": [
+        {
+          "seconds": 5,
+          "visual": "Plano detalle a nivel de suelo: Un robot aspirador o un juguete pasa junto a la base del sofá, resaltando el color negro y la textura lateral.",
+          "continuity": "Movimiento horizontal constante para establecer la base.",
+          "audio": "Ambiente minimalista, casi imperceptible."
+        },
+        {
+          "seconds": 5,
+          "visual": "Plano medio desde el respaldo: Alguien coloca una taza sobre el brazo bajo, mostrando que queda por debajo de la línea de visión habitual.",
+          "continuity": "La mano entra por un lado mientras la cámara sube ligeramente.",
+          "audio": "Sonido de cerámica apoyándose suavemente en tela."
+        },
+        {
+          "seconds": 5,
+          "visual": "Plano tres cuartos: Se revela el sofá completo con la chaise longue a la derecha, resaltando su perfil bajo contra una ventana o pared limpia.",
+          "continuity": "Estabilización del plano para apreciar la silueta modular.",
+          "audio": "Nota de sintetizador profunda y limpia."
+        }
+      ],
+      "cta": "Transforma tu sala ahora",
+      "disclosure": "Publicidad #ad",
+      "risk": "La iluminación de un mueble oscuro a nivel de suelo puede perder detalle si no se controla el contraste.",
+      "model": "google/gemini-3-flash"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "C1",
+      "score": 67,
+      "hardFail": true,
+      "stopWatchingReason": "Riesgo de lesión por sincronización peligrosa entre persona y módulo.",
+      "productDesireReason": "Demuestra modularidad y cómo el sofá puede adaptarse al cuerpo y al espacio.",
+      "improvement": "Eliminar la caída real; usar corte, doble o montaje seguro para simular encaje."
+    },
+    {
+      "id": "C3",
+      "score": 80,
+      "hardFail": false,
+      "stopWatchingReason": "No crítico; controlar física del rebote para credibilidad.",
+      "productDesireReason": "Resalta la textura acanalada y el contraste visual, invita a explorar el tejido.",
+      "improvement": "Iluminación lateral y macro estable para mostrar el relieve sin exagerar firmeza."
+    },
+    {
+      "id": "C5",
+      "score": 74,
+      "hardFail": false,
+      "stopWatchingReason": "Detalle lateral puede perderse si la iluminación y el contraste no están controlados.",
+      "productDesireReason": "Muestra perfil bajo que amplía visualmente la sala y facilita paso alrededor.",
+      "improvement": "Aumentar contraste controlado y usar objetos cotidianos para clarificar dimensiones del sofá."
+    }
+  ],
+  "selected": {
+    "id": "C3",
+    "score": 80,
+    "hardFail": false,
+    "stopWatchingReason": "No crítico; controlar física del rebote para credibilidad.",
+    "productDesireReason": "Resalta la textura acanalada y el contraste visual, invita a explorar el tejido.",
+    "improvement": "Iluminación lateral y macro estable para mostrar el relieve sin exagerar firmeza."
+  },
+  "revision": {
+    "id": "R2",
+    "title": "Relieve en Movimiento",
+    "mechanism": "Contraste y Demostración",
+    "hook": "Una esfera metálica pesada recorre las crestas y valles del tejido acanalado bajo una luz lateral que acentúa cada sombra.",
+    "payoff": "El recorrido del objeto revela la profundidad real de la textura y la escala de los brazos bajos sin necesidad de palabras.",
+    "narration": "Textura acanalada en gris carbón. Un diseño modular pensado para definir tu espacio.",
+    "scenes": [
+      {
+        "seconds": 5,
+        "visual": "Primer plano macro con iluminación lateral rasante: Una esfera cromada rueda lentamente de forma perpendicular a las líneas acanaladas del asiento gris carbón, hundiéndose levemente en cada surco.",
+        "continuity": "La esfera entra por la izquierda del encuadre y mantiene una velocidad constante sobre el relieve.",
+        "audio": "Sonido rítmico y sordo (thump-thump) del metal pasando sobre los canales textiles."
+      },
+      {
+        "seconds": 5,
+        "visual": "Plano medio: La esfera sale de la zona acanalada, rueda por la superficie lisa del brazo bajo y cae suavemente sobre el cojín de la chaise longue situada a la derecha.",
+        "continuity": "Mantenemos el seguimiento del objeto desde el brazo hasta la superficie extendida de la chaise longue.",
+        "audio": "Cambio de textura sonora: del rítmico al deslizamiento suave sobre la tela."
+      },
+      {
+        "seconds": 5,
+        "visual": "Plano general: Una persona sentada cómodamente en el módulo principal atrapa la esfera justo antes de que se detenga en la chaise longue, revelando el sofá completo en el salón.",
+        "continuity": "El usuario cierra el ciclo del movimiento iniciado por el objeto, integrando la pieza en un uso real.",
+        "audio": "Efecto de cierre ambiental elegante con una nota de sintetizador suave."
+      }
+    ],
+    "cta": "Explorar diseño acanalado",
+    "disclosure": "Publicidad #ad",
+    "risk": "Requiere una iluminación lateral muy precisa para que el relieve acanalado no se vea plano en cámara.",
+    "model": "google/gemini-3-flash"
+  },
+  "comparison": [
+    {
+      "id": "R2",
+      "score": 73,
+      "hardFail": false,
+      "stopWatchingReason": "Iluminación lateral muy dramática puede ocultar color real y detalles; pierde veracidad.",
+      "productDesireReason": "Revela textura y escala, invita a comprobar acabado en ficha.",
+      "improvement": "Añadir plano con luz neutra, medidas y opciones de color; breve texto sobre modularidad."
+    },
+    {
+      "id": "C3",
+      "score": 69,
+      "hardFail": false,
+      "stopWatchingReason": "Rebote puede parecer artificial en tejido acolchado y romper credibilidad del producto.",
+      "productDesireReason": "Tono lúdico y contraste cromático que realzan textura; provoca ganas de tocar.",
+      "improvement": "Mezclar botes con interacción manual: presión sobre fibra; añadir toma con luz lateral y ficha técnica."
+    }
+  ],
+  "stats": [
+    {
+      "stage": "concepts-0",
+      "model": "google/gemini-3-flash",
+      "reserveMicros": 13628,
+      "inputTokens": 483,
+      "outputTokens": 2146,
+      "estimatedMicros": 6680,
+      "latencyMs": 17568,
+      "finishReason": "stop"
+    },
+    {
+      "stage": "concepts-1",
+      "model": "anthropic/claude-sonnet-5.5",
+      "reserveMicros": 47512,
+      "inputTokens": 873,
+      "outputTokens": 3500,
+      "estimatedMicros": 36746,
+      "latencyMs": 31983,
+      "finishReason": "length"
+    },
+    {
+      "stage": "blind-audit",
+      "model": "openai/gpt-5-mini",
+      "reserveMicros": 12550,
+      "inputTokens": 1412,
+      "outputTokens": 1928,
+      "estimatedMicros": 4209,
+      "latencyMs": 12008,
+      "finishReason": "stop"
+    },
+    {
+      "stage": "revision",
+      "model": "google/gemini-3-flash",
+      "reserveMicros": 13073,
+      "inputTokens": 926,
+      "outputTokens": 1455,
+      "estimatedMicros": 4828,
+      "latencyMs": 11936,
+      "finishReason": "stop"
+    },
+    {
+      "stage": "blind-revision-audit",
+      "model": "openai/gpt-5-mini",
+      "reserveMicros": 9259,
+      "inputTokens": 1148,
+      "outputTokens": 1709,
+      "estimatedMicros": 3705,
+      "latencyMs": 13030,
+      "finishReason": "stop"
+    }
+  ],
+  "reservedMicros": 96022,
+  "estimatedMicros": 56168,
+  "unknownCharges": false,
+  "disclaimer": "Experimento de texto de un solo producto. No demuestra eficacia publicitaria; no hay video generado. Los nombres de modelos se revelan después de evaluar."
+}
