@@ -18,3 +18,5 @@ await writeFile('public/production-plan.json',JSON.stringify(demoProductionPlan(
 console.log('VMV_PRODUCTION_PLAN_READY '+JSON.stringify({paidCalls:0,shots:3,kind:'synthetic_plan_not_generated'}));
 
 await copyFile('studio/tournament.html','public/tournament.html');
+
+try { await copyFile('lab/runs/sofa-tournament-v0.1-028da21c.json','public/sofa-tournament.json'); } catch(e) { if(e.code!=='ENOENT') throw e; }
