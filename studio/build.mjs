@@ -20,3 +20,5 @@ console.log('VMV_PRODUCTION_PLAN_READY '+JSON.stringify({paidCalls:0,shots:3,kin
 await copyFile('studio/tournament.html','public/tournament.html');
 
 try { await copyFile('lab/runs/sofa-tournament-v0.1-028da21c.json','public/sofa-tournament.json'); } catch(e) { if(e.code!=='ENOENT') throw e; }
+
+await copyFile('studio/live.html','public/live.html');
