@@ -11,3 +11,15 @@ test('bloquea solicitudes sin autorización e imágenes inválidas',()=>{assert.
 test('una ruta conecta estrategia, imagen, revisión y video con un único intento',async()=>{const t=transport(),events=[];const r=await produceScene(input,{transport:t,emit:e=>events.push(e)});assert.equal(r.status,'clip_ready_for_human_review');assert.equal(r.commercialApproved,false);assert.deepEqual(t.calls.map(x=>x[0]),['text','image','text','video']);assert.equal(t.calls[1][1].n,1);assert.equal(t.calls[3][1].duration,5);assert.equal(t.calls[3][1].maxRetries,0);assert.equal(events.at(-1).type,'video');});
 test('identidad rechazada evita cargos de video',async()=>{const t=transport(false);const r=await produceScene(input,{transport:t});assert.equal(r.status,'frame_rejected');assert.equal(t.calls.length,3);});
 test('fallo de proveedor no reenvía',async()=>{const t=transport();let n=0;t.image=async()=>{n++;throw Error('fixture')};const r=await produceScene(input,{transport:t});assert.equal(r.status,'failed');assert.equal(n,1);assert.equal(r.stage,'image');});
+
+test('reutilizar fotograma guardado no genera otra imagen y exige revisión',async()=>{
+ const t=transport();let reviews=0;t.text=async o=>{reviews++;assert.equal(o.messages[0].content[1].type,'file');assert.equal(o.messages[0].content[2].type,'file');assert.equal(o.maxOutputTokens,2400);return {output:review};};
+ t.image=async()=>{throw Error('Imagen no debe generarse otra vez');};
+ const r=await produceScene(input,{transport:t,plannedScene:plan,preparedFrame:{uint8Array:ref,mediaType:'image/jpeg'}});
+ assert.equal(r.status,'clip_ready_for_human_review');assert.equal(reviews,1);assert.equal(r.calls.some(c=>c.stage==='image'),false);
+});
+test('fallo de revisión conserva el fotograma, informa etapa y no cobra video',async()=>{
+ const t=transport();t.text=async()=>{const e=Error('fixture');e.name='AI_NoObjectGeneratedError';e.finishReason='length';throw e;};const events=[];
+ const r=await produceScene(input,{transport:t,plannedScene:plan,preparedFrame:{uint8Array:ref,mediaType:'image/jpeg'},emit:e=>events.push(e)});
+ assert.equal(r.status,'failed');assert.equal(r.stage,'review');assert.equal(r.diagnostic.finishReason,'length');assert.ok(events.some(e=>e.type==='frame'));assert.equal(t.calls.length,0);
+});
