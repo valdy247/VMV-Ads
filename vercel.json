@@ -1,0 +1,18 @@
+{
+  "functions": {
+    "api/produce.js": {
+      "maxDuration": 300
+    }
+  },
+  "headers": [
+    {
+      "source": "/live.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
+    }
+  ]
+}
