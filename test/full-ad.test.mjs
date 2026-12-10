@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {adSdkReady,validateAdPlan,scenePlan,planAd,AD_PRICE,actionIssues,enforceAudit} from '../studio/full-ad.mjs';
+import {adSdkReady,validateAdPlan,scenePlan,planAd,AD_PRICE,actionIssues,enforceAudit,reviewAdMotion} from '../studio/full-ad.mjs';
 const ref=Uint8Array.from({length:150},(_,i)=>[255,216,255][i]??5);
 const input={reference:ref,product:'Taza',facts:'Cerámica',authorized:true};
 const goodAudit={approved:true,reason:'Acción y recompensa concretas',hookMeaningful:true,contextRelevant:true,physicalAction:true,productEssential:true,progression:true,claimsSupported:true,feasible:true};
@@ -42,4 +42,15 @@ test('guion decorativo aprobado por el modelo aún requiere corrección y no gen
  const p=structuredClone(plan);p.shots[0].action.kind='detalle_complementario';let n=0;
  const t={text:async()=>({output:n++%2===0?p:goodAudit}),speech:async()=>{throw Error('Voz no debe ejecutarse')}};
  const r=await planAd(input,{t});assert.equal(r.status,'plan_rejected');assert.equal(n,4);assert.ok(r.audit.failed.length>0);
+});
+
+test('audita cuatro muestras de video y bloquea una toma sin acción aunque preserve identidad',async()=>{
+ const frames=Array.from({length:4},()=>({uint8Array:ref,mediaType:'image/jpeg'}));let seen=0;
+ const t={text:async o=>{seen++;assert.equal(o.messages[0].content.filter(x=>x.type==='file').length,5);assert.equal(o.maxRetries,0);return {output:{identity:true,action:false,context:true,physics:true,progression:false,claims:true,reason:'Solo cambia la cámara'}}}};
+ const r=await reviewAdMotion(input,plan,0,frames,{t});assert.equal(r.approved,false);assert.deepEqual(r.failed,['action','progression']);assert.equal(seen,1);assert.equal(r.commercialApproved,false);
+ await assert.rejects(reviewAdMotion(input,plan,0,frames.slice(0,3),{t}));assert.equal(seen,1);
+});
+test('un evento físico legítimo no requiere actores humanos',()=>{
+ const p=structuredClone(plan);p.shots[0].action={kind:'evento_fisico',setting:'Superficie de estudio iluminada',subject:'Zapato y papel de seda',initial:'Zapato encima del papel plegado',event:'El zapato cae suavemente sobre papel de seda',result:'El papel se despliega alrededor del zapato',buyerValue:'Presenta la forma del calzado con una revelación visual'};
+ assert.equal(enforceAudit(goodAudit,p).approved,true);
 });
