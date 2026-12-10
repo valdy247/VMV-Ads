@@ -2,11 +2,23 @@
   "functions": {
     "api/produce.js": {
       "maxDuration": 300
+    },
+    "api/ad.js": {
+      "maxDuration": 300
     }
   },
   "headers": [
     {
       "source": "/live.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
+    },
+    {
+      "source": "/ad.html",
       "headers": [
         {
           "key": "Cache-Control",
