@@ -23,3 +23,16 @@ test('fallo de revisión conserva el fotograma, informa etapa y no cobra video',
  const r=await produceScene(input,{transport:t,plannedScene:plan,preparedFrame:{uint8Array:ref,mediaType:'image/jpeg'},emit:e=>events.push(e)});
  assert.equal(r.status,'failed');assert.equal(r.stage,'review');assert.equal(r.diagnostic.finishReason,'length');assert.ok(events.some(e=>e.type==='frame'));assert.equal(t.calls.length,0);
 });
+
+test('revisión negativa comunica los criterios y el motivo, sin generar video',async()=>{
+ const t=transport(false);const events=[];const r=await produceScene(input,{transport:t,emit:e=>events.push(e)});
+ assert.equal(r.status,'frame_rejected');assert.deepEqual(r.failed,['identity']);const e=events.find(x=>x.type==='rejected');assert.equal(e.review.reason,review.reason);assert.deepEqual(e.failed,['identity']);assert.equal(t.calls.filter(c=>c[0]==='video').length,0);
+});
+test('preparación aprobada permite comprobar la imagen sin consumir video',async()=>{
+ const t=transport();const events=[];const r=await produceScene(input,{transport:t,prepareOnly:true,emit:e=>events.push(e)});
+ assert.equal(r.status,'frame_approved');assert.equal(events.at(-1).type,'frame_approved');assert.equal(t.calls.filter(c=>c[0]==='video').length,0);
+});
+test('reparación explícita vuelve a editar la referencia original y audita el resultado',async()=>{
+ const t=transport();const r=await produceScene(input,{transport:t,repairFeedback:'Mantener el número de ventiladores',prepareOnly:true});
+ assert.equal(r.status,'frame_approved');const call=t.calls.find(c=>c[0]==='image')[1];assert.equal(call.prompt.images[0],ref);assert.match(call.prompt.text,/Mantener el número de ventiladores/);assert.equal(t.calls.filter(c=>c[0]==='image').length,1);
+});
