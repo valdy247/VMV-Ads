@@ -31,7 +31,7 @@ export default async function handler(req,res){
     res.write(JSON.stringify({type:'frame_end'})+'\n');
    }else res.write(JSON.stringify(event)+'\n');
   };
-  await produceAdShot(input,b.plan,b.index,{emit:send,preparedFrame});res.end();
+  await produceAdShot(input,b.plan,b.index,{emit:send,preparedFrame,repairFeedback:b.repairFeedback??null,prepareOnly:b.prepareOnly===true});res.end();
  }catch(e){if(!res.headersSent)res.status(502).json({error:'Falló la planificación o locución. Consulta el consumo antes de repetir.'});else res.end(JSON.stringify({type:'error',message:'Solicitud interrumpida; revisa el consumo antes de repetir.'})+'\n');}
  finally{active.delete(b.runId);}
 }
