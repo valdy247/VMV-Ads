@@ -22,3 +22,6 @@ await copyFile('studio/tournament.html','public/tournament.html');
 try { await copyFile('lab/runs/sofa-tournament-v0.1-028da21c.json','public/sofa-tournament.json'); } catch(e) { if(e.code!=='ENOENT') throw e; }
 
 await copyFile('studio/live.html','public/live.html');
+
+await copyFile('studio/ad.html','public/ad.html');
+await copyFile('studio/ad-editor.mjs','public/ad-editor.mjs');
